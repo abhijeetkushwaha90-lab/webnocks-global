@@ -4,9 +4,308 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Webnocks Global Technologies</title>
-  <meta name="description" content="Founded by Abhijeet Kushwaha, Webnocks Global Technologies delivers web engineering, SEO, AI automation, and hybrid operations." />
+  <meta name="description" content="Webnocks Global Technologies, founded and owned by Abhijeet Kushwaha, delivers web engineering, SEO, AI automation, and hybrid operations." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #1d4ed8;
+      --brand-dark: #0f172a;
+      --accent: #0f766e;
+      --line: #dbe4ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .brand img { border-radius: 8px; object-fit: cover; }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a.active, .nav-links a:hover { color: var(--brand); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 64px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.15;
+      margin: 14px 0;
+    }
+    .hero p { color: #e2e8f0; margin: 0 0 20px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat strong { display: block; font-size: 1.1rem; }
+    .stat span { font-size: 12px; color: #cbd5e1; }
+
+    .founder-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.28);
+    }
+    .founder-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .founder-body { padding: 18px 20px 22px; }
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section { padding: 64px 0; }
+    .section-white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--brand); }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .org-tree { display: flex; flex-direction: column; align-items: center; }
+    .org-root {
+      position: relative;
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 18px 28px;
+      border-radius: 14px;
+      text-align: center;
+      border-bottom: 4px solid var(--brand);
+    }
+    .org-root small { display: block; color: #93c5fd; }
+    .org-root::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      width: 2px;
+      height: 30px;
+      background: #94a3b8;
+    }
+    .org-pods {
+      list-style: none;
+      margin: 0;
+      padding: 30px 0 0;
+      width: 100%;
+      border-top: 2px solid #94a3b8;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .org-pod {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+    .org-pod span { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .org-pod strong { display: block; margin-top: 6px; }
+    .org-pod p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .team-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+    .team-card.owner { border: 2px solid var(--brand); }
+    .team-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .role { color: var(--brand); font-weight: 700; font-size: 13px; margin: 4px 0 8px; }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .client-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      min-height: 112px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .site-footer {
+      background: var(--brand-dark);
+      color: #cbd5e1;
+      padding: 52px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .footer-grid h4 { color: #fff; margin: 0 0 12px; }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+    .footer-grid li { margin-bottom: 8px; font-size: 14px; }
+    .footer-grid a { color: #cbd5e1; text-decoration: none; }
+    .footer-bottom {
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      margin-top: 28px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .chatbot-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.35);
+    }
+    .chatbot-panel {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      width: min(340px, 92vw);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      z-index: 50;
+      overflow: hidden;
+    }
+    .chatbot-panel.open { display: block; }
+    .chatbot-messages { padding: 14px; max-height: 220px; overflow-y: auto; font-size: 14px; }
+    .chatbot-form { display: flex; border-top: 1px solid var(--line); }
+    .chatbot-form input { flex: 1; border: 0; padding: 10px 12px; outline: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+      .client-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .stats, .client-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +316,7 @@
       </a>
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html" class="active">About</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="pricing.html">Pricing</a></li>
@@ -31,112 +330,176 @@
     </div>
   </header>
 
-  <section class="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="container hero-content">
-      <p>Build · Grow · Innovate</p>
-      <h1>About Webnocks Global Technologies</h1>
-      <p>
-        Founded and owned by <strong>Abhijeet Kushwaha</strong> (Founder &amp; Managing Director), we operate a
-        hybrid delivery model combining web engineering, cyber security, SEO, AI automation, and data operations.
-      </p>
-    </div>
-  </section>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Webnocks Global Technologies</span>
+          <h1>Engineering, Search, and Automation Built for Measurable Growth</h1>
+          <p>
+            Owned and led by <strong>Abhijeet Kushwaha</strong> (Founder &amp; Managing Director), we combine web
+            architecture, cyber security, SEO, AI automation, and data operations under one accountable hybrid studio.
+          </p>
+          <div class="actions">
+            <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+            <a href="services.html" class="btn btn-secondary">Explore Services</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>Hybrid Model</strong><span>Global Delivery</span></div>
+            <div class="stat"><strong>5 Pods</strong><span>Specialized Execution</span></div>
+            <div class="stat"><strong>Full Stack</strong><span>Web · SEO · AI · Ops</span></div>
+          </div>
+        </div>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Leadership &amp; Organization Tree</h2>
-        <p>Clear ownership from executive vision down to specialized execution pods.</p>
+        <aside class="founder-card">
+          <img src="images/team/abhijeet.jpg" alt="Abhijeet Kushwaha — Owner, Founder & Managing Director" />
+          <div class="founder-body">
+            <span class="pill">Owner &amp; Founder</span>
+            <h2>Abhijeet Kushwaha</h2>
+            <p>Managing Director — Vision, strategy, architecture governance, and executive client partnerships.</p>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <div class="card">
-        <pre><code>Webnocks Global Technologies (Founder &amp; Owner: Abhijeet Kushwaha)
-├── Engineering &amp; Security -&gt; Shaurya Deep (Web Development &amp; Cyber Security)
-├── Search &amp; Growth -&gt; Dipanshu (SEO Analyst)
-├── Automation &amp; Leads -&gt; Kajal (AI Automation &amp; Lead Generation Head)
-├── Finance &amp; Operations -&gt; Anand (Finance &amp; Accounts Head)
-└── Data Operations -&gt; Gauri Gupta, Neelima, Wasit (AI Data Entry Operators)</code></pre>
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Organization Tree</h2>
+          <p>Clear ownership from executive leadership down to specialized delivery pods.</p>
+        </div>
+        <div class="org-tree">
+          <div class="org-root">
+            <small>Owner, Founder &amp; Managing Director</small>
+            <strong>Abhijeet Kushwaha</strong>
+          </div>
+          <ul class="org-pods">
+            <li class="org-pod">
+              <span>Engineering &amp; Security</span>
+              <strong>Shaurya Deep</strong>
+              <p>Web Development &amp; Cyber Security</p>
+            </li>
+            <li class="org-pod">
+              <span>Search &amp; Growth</span>
+              <strong>Dipanshu</strong>
+              <p>SEO Analyst</p>
+            </li>
+            <li class="org-pod">
+              <span>Automation &amp; Leads</span>
+              <strong>Kajal</strong>
+              <p>AI Automation &amp; Lead Gen Head</p>
+            </li>
+            <li class="org-pod">
+              <span>Finance &amp; Governance</span>
+              <strong>Anand</strong>
+              <p>Finance &amp; Accounts Head</p>
+            </li>
+            <li class="org-pod">
+              <span>Data Operations</span>
+              <strong>Gauri Gupta · Neelima · Wasit</strong>
+              <p>AI Data Entry Operators</p>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Our Team</h2>
-        <p>The people leading strategy, engineering, data, and growth.</p>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Team</h2>
+          <p>The people leading strategy, engineering, data, and growth.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card owner">
+            <img src="images/team/abhijeet.jpg" alt="Abhijeet Kushwaha" />
+            <h3>Abhijeet Kushwaha</h3>
+            <p class="role">Owner, Founder &amp; Managing Director</p>
+            <p>Company vision, executive strategy, client relationships, and governance.</p>
+          </article>
+          <article class="team-card">
+            <h3>Shaurya Deep</h3>
+            <p class="role">Web Development &amp; Cyber Security</p>
+            <p>Architecture, performance optimization, and security hardening.</p>
+          </article>
+          <article class="team-card">
+            <h3>Anand</h3>
+            <p class="role">Finance &amp; Accounts Head</p>
+            <p>Accounting, billing operations, and financial controls.</p>
+          </article>
+          <article class="team-card">
+            <h3>Dipanshu</h3>
+            <p class="role">SEO Analyst</p>
+            <p>Keyword research, technical audits, and organic growth.</p>
+          </article>
+          <article class="team-card">
+            <h3>Kajal</h3>
+            <p class="role">AI Automation &amp; Lead Generation Head</p>
+            <p>Workflows, outbound automation, and pipeline generation.</p>
+          </article>
+          <article class="team-card">
+            <h3>Gauri Gupta</h3>
+            <p class="role">AI Data Entry Operator</p>
+            <p>Record management and structured data cleaning.</p>
+          </article>
+          <article class="team-card">
+            <h3>Neelima</h3>
+            <p class="role">AI Data Entry Operator</p>
+            <p>CRM updates and database maintenance.</p>
+          </article>
+          <article class="team-card">
+            <h3>Wasit</h3>
+            <p class="role">AI Data Entry Operator</p>
+            <p>Lead verification and quality operations.</p>
+          </article>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <img src="images/team/abhijeet.jpg" alt="Abhijeet Kushwaha" />
-          <h3>Abhijeet Kushwaha</h3>
-          <p>Founder, Owner &amp; Managing Director — Vision, strategy, client partnerships, and governance.</p>
-        </article>
-        <article class="card">
-          <h3>Shaurya Deep</h3>
-          <p>Web Development &amp; Cyber Security — Architecture, performance, and security hardening.</p>
-        </article>
-        <article class="card">
-          <h3>Anand</h3>
-          <p>Finance &amp; Accounts Head — Accounting, invoicing, and financial controls.</p>
-        </article>
-        <article class="card">
-          <h3>Dipanshu</h3>
-          <p>SEO Analyst — Technical audits, keyword strategy, and organic growth.</p>
-        </article>
-        <article class="card">
-          <h3>Kajal</h3>
-          <p>AI Automation &amp; Lead Generation Head — Automated workflows and outbound pipelines.</p>
-        </article>
-        <article class="card">
-          <h3>Gauri Gupta</h3>
-          <p>AI Data Entry Operator — Structured records, hygiene, and data cleaning.</p>
-        </article>
-        <article class="card">
-          <h3>Neelima</h3>
-          <p>AI Data Entry Operator — CRM synchronization and ongoing database care.</p>
-        </article>
-        <article class="card">
-          <h3>Wasit</h3>
-          <p>AI Data Entry Operator — Lead verification and operational QA.</p>
-        </article>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trusted Collaborations</h2>
+          <p>Focused delivery tracks supporting startups, agencies, and enterprise teams.</p>
+        </div>
+        <div class="client-grid">
+          <div class="client-card">Web Engineering Pods</div>
+          <div class="client-card">Search &amp; Growth Partners</div>
+          <div class="client-card">AI Workflow Clients</div>
+          <div class="client-card">Hybrid Operations Accounts</div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Webnocks Global Technologies</h4>
-          <p>Build · Grow · Innovate</p>
-          <p>Operating Model: Hybrid</p>
-        </div>
-        <div>
-          <h4>Connect</h4>
-          <ul>
-            <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
-            <li><a href="mailto:sales@webnocks.work">sales@webnocks.work</a></li>
-            <li><a href="mailto:support@webnocks.work">support@webnocks.work</a></li>
-            <li><a href="mailto:hr@webnocks.work">hr@webnocks.work</a></li>
-            <li>WhatsApp: +91 92364 98440</li>
-            <li>Phone: +91 70682 52052</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Social</h4>
-          <ul>
-            <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
+    <div class="container footer-grid">
+      <div>
+        <h4>Webnocks Global Technologies</h4>
+        <p>Build · Grow · Innovate</p>
+        <p>Operating Model: Hybrid</p>
       </div>
-      <div class="footer-bottom">
-        © 2026 Webnocks Global Technologies. All rights reserved.
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
+          <li><a href="mailto:sales@webnocks.work">sales@webnocks.work</a></li>
+          <li><a href="mailto:support@webnocks.work">support@webnocks.work</a></li>
+          <li><a href="mailto:hr@webnocks.work">hr@webnocks.work</a></li>
+          <li>WhatsApp: +91 92364 98440</li>
+          <li>Phone: +91 70682 52052</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </div>
     </div>
+    <div class="footer-bottom">© 2026 Webnocks Global Technologies. All rights reserved.</div>
   </footer>
 
   <button type="button" class="chatbot-toggle" id="chatbot-toggle">Chat with Nocky</button>
@@ -150,9 +513,21 @@
     </form>
   </div>
 
-  <script src="js/three-d.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/chatbot.js"></script>
-  <script src="js/forms.js"></script>
+  <script>
+    const toggle = document.getElementById("chatbot-toggle");
+    const panel = document.getElementById("chatbot-panel");
+    const form = document.getElementById("chatbot-form");
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    toggle.addEventListener("click", () => panel.classList.toggle("open"));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      messages.innerHTML += `<div><strong>You:</strong> ${q}</div><div><strong>Nocky:</strong> Reach our team at hello@webnocks.work or book a free consultation.</div>`;
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    });
+  </script>
 </body>
 </html>
