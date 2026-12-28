@@ -1,348 +1,470 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us | Webnocks Global Technologies</title>
-  <meta name="description" content="Webnocks Global Technologies, founded and owned by Abhijeet Singh Kushwaha, delivers web engineering, marketing, finance, and data operations." />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="stylesheet" href="css/style.css" />
-  <style>
-    :root {
-      --bg: #eef3f6;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --brand: #0f766e;
-      --brand-dark: #0b1f24;
-      --accent: #b45309;
-      --line: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
+:root {
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --brand: #0f766e;
+  --brand-dark: #0b1f24;
+  --accent: #b45309;
+  --line: #cbd5e1;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 8px 22px rgba(11, 31, 36, 0.06);
+  --shadow-lg: 0 20px 45px rgba(11, 31, 36, 0.28);
+}
 
-    .site-header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 70px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; }
-    .brand img { border-radius: 8px; object-fit: cover; }
-    .nav-links { display: flex; list-style: none; gap: 18px; margin: 0; padding: 0; flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
-    .nav-links a.active, .nav-links a:hover { color: var(--brand); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-secondary { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-    .hero { background: linear-gradient(135deg, #0b1f24 0%, #0f766e 62%, #115e59 100%); color: #fff; padding: 64px 0; }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 32px; align-items: center; }
-    .eyebrow { display: inline-block; background: rgba(255,255,255,0.14); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .hero h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.15; margin: 14px 0; }
-    .hero p { color: #e6f4f1; margin: 0 0 20px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+html {
+  scroll-behavior: smooth;
+}
 
-    .founder-card { background: #f8fafc; color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 45px rgba(11,31,36,0.28); }
-    .founder-card img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .founder-body { padding: 18px 20px 22px; }
-    .pill { display: inline-block; background: #ccfbf1; color: var(--brand); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
 
-    .section { padding: 64px 0; }
-    .section-tint { background: #e6eef2; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
-    .section-head h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--brand); }
-    .section-head p { margin: 0; color: var(--muted); }
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
 
-    /* Visual Reporting Tree */
-    .tree { display: flex; flex-direction: column; align-items: center; }
-    .tree-root {
-      position: relative;
-      background: var(--brand-dark);
-      color: #fff;
-      padding: 18px 30px;
-      border-radius: 14px;
-      text-align: center;
-      border-bottom: 4px solid #14b8a6;
-      min-width: 300px;
-    }
-    .tree-root .name { display: block; font-size: 1.25rem; font-weight: 700; }
-    .tree-root .post { display: block; font-size: 13px; color: #99f6e4; margin-top: 4px; }
-    .tree-root::after {
-      content: ""; position: absolute; left: 50%; bottom: -28px;
-      width: 2px; height: 28px; background: #64748b;
-    }
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
 
-    .tree-direct {
-      list-style: none; margin: 0; padding: 28px 0 0; width: 100%;
-      border-top: 2px solid #64748b;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
-    }
-    .tree-node {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 16px; box-shadow: 0 8px 22px rgba(11,31,36,0.06);
-    }
-    .tree-node.teal { border-top: 4px solid var(--brand); background: #f3fbfa; }
-    .tree-node.slate { border-top: 4px solid #334155; background: #f8fafc; }
-    .tree-node.amber { border-top: 4px solid var(--accent); background: #fffbeb; }
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+  flex-wrap: wrap;
+}
 
-    .person-name { display: block; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
-    .person-post { display: block; font-size: 13px; font-weight: 600; color: var(--brand); margin-top: 2px; }
-    .amber .person-post { color: var(--accent); }
-    .report-tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #0f172a; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
 
-    .sub-list {
-      list-style: none; margin: 14px 0 0; padding: 12px 0 0 14px;
-      border-top: 1px dashed var(--line); border-left: 2px solid #94a3b8;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .sub-node { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-    .sub-node .person-name { font-size: 0.95rem; }
-    .sub-node .person-post { font-size: 12px; color: var(--muted); }
+.brand img {
+  border-radius: 8px;
+  object-fit: cover;
+}
 
-    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .team-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .team-card.owner { background: #f0fdfa; border: 2px solid var(--brand); }
-    .team-card.lead-amber { background: #fffbeb; border: 2px solid var(--accent); }
-    .team-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
-    .card-name { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--ink); }
-    .card-post { margin: 4px 0 8px; font-size: 13px; font-weight: 700; color: var(--brand); }
-    .lead-amber .card-post { color: var(--accent); }
-    .card-note { margin: 0; font-size: 14px; color: var(--muted); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
 
-    .site-footer { background: var(--brand-dark); color: #cbd5e1; padding: 48px 0 24px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-    .footer-grid h4 { color: #fff; margin: 0 0 12px; }
-    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
-    .footer-grid li { margin-bottom: 8px; font-size: 14px; }
-    .footer-grid a { color: #cbd5e1; text-decoration: none; }
-    .footer-bottom { border-top: 1px solid rgba(148,163,184,0.25); margin-top: 28px; padding-top: 18px; text-align: center; font-size: 13px; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
 
-    @media (max-width: 980px) {
-      .tree-direct { grid-template-columns: repeat(2, 1fr); }
-      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .tree-direct { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="index.html" class="brand">
-        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="36" height="36" />
-        <span>Webnocks Global Technologies</span>
-      </a>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <a href="https://calendar.app.google/PzGkBpm6eQZBoR9k7" target="_blank" rel="noopener" class="btn btn-primary">
-        Book Free Consultation
-      </a>
-    </div>
-  </header>
+.nav-links a.active,
+.nav-links a:hover {
+  color: var(--brand);
+}
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Webnocks Global Technologies</span>
-          <h1>Structured Leadership &amp; Reporting Architecture</h1>
-          <p>
-            Owned and led by <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director), with
-            direct reporting for Kajal Kushwaha, Anand Gupta, Shaurya Deep Verma, and Ahemad Rja.
-          </p>
-          <div class="actions">
-            <a href="contact.html" class="btn btn-primary">Start Your Project</a>
-            <a href="services.html" class="btn btn-secondary">Explore Services</a>
-          </div>
-        </div>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+}
 
-        <aside class="founder-card">
-          <img src="images/team/abhijeet.jpg" alt="Abhijeet Singh Kushwaha" />
-          <div class="founder-body">
-            <span class="pill">Direct Owner</span>
-            <h2 class="card-name">Abhijeet Singh Kushwaha</h2>
-            <p class="card-post">Owner, Founder &amp; Managing Director</p>
-          </div>
-        </aside>
-      </div>
-    </section>
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
 
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head">
-          <h2>Reporting Tree</h2>
-          <p>Names first, posts below — exact reporting hierarchy across every team.</p>
-        </div>
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
 
-        <div class="tree">
-          <div class="tree-root">
-            <span class="name">Abhijeet Singh Kushwaha</span>
-            <span class="post">Owner, Founder &amp; Managing Director</span>
-          </div>
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0b1f24 0%, #0f766e 62%, #115e59 100%);
+  color: #ffffff;
+  padding: 64px 0;
+}
 
-          <ul class="tree-direct">
-            <li class="tree-node teal">
-              <span class="person-name">Kajal Kushwaha</span>
-              <span class="person-post">Direct Report</span>
-              <span class="report-tag">Reports to Abhijeet Singh Kushwaha</span>
-            </li>
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
 
-            <li class="tree-node slate">
-              <span class="person-name">Anand Gupta</span>
-              <span class="person-post">Finance &amp; Accounts Lead</span>
-              <span class="report-tag">Reports to Abhijeet Singh Kushwaha</span>
-              <ul class="sub-list">
-                <li class="sub-node">
-                  <span class="person-name">Dipanshu Kushwaha</span>
-                  <span class="person-post">Reports to Anand Gupta</span>
-                </li>
-              </ul>
-            </li>
+.eyebrow {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
 
-            <li class="tree-node teal">
-              <span class="person-name">Shaurya Deep Verma</span>
-              <span class="person-post">Web Development &amp; Cyber Security</span>
-              <span class="report-tag">Reports to Abhijeet Singh Kushwaha</span>
-            </li>
+.hero h1 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.15;
+  margin: 14px 0;
+}
 
-            <li class="tree-node amber">
-              <span class="person-name">Ahemad Rja</span>
-              <span class="person-post">Marketing Lead &amp; Lead Manager</span>
-              <span class="report-tag">Reports to Abhijeet Singh Kushwaha</span>
-              <ul class="sub-list">
-                <li class="sub-node">
-                  <span class="person-name">Gauri Gupta</span>
-                  <span class="person-post">Reports to Ahemad Rja</span>
-                </li>
-                <li class="sub-node">
-                  <span class="person-name">Neelima</span>
-                  <span class="person-post">Reports to Ahemad Rja</span>
-                </li>
-                <li class="sub-node">
-                  <span class="person-name">Wasit</span>
-                  <span class="person-post">Reports to Ahemad Rja</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+.hero p {
+  color: #e6f4f1;
+  margin: 0 0 20px;
+}
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Leadership &amp; Team</h2>
-          <p>Clear ownership, reporting lines, and operational scope.</p>
-        </div>
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-        <div class="team-grid">
-          <article class="team-card owner">
-            <img src="images/team/abhijeet.jpg" alt="Abhijeet Singh Kushwaha" />
-            <h3 class="card-name">Abhijeet Singh Kushwaha</h3>
-            <p class="card-post">Owner, Founder &amp; Managing Director</p>
-            <p class="card-note">Direct oversight over Kajal Kushwaha, Anand Gupta, Shaurya Deep Verma, and Ahemad Rja.</p>
-          </article>
+.founder-card {
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
 
-          <article class="team-card lead-amber">
-            <h3 class="card-name">Ahemad Rja</h3>
-            <p class="card-post">Marketing Lead &amp; Lead Manager (Direct Report)</p>
-            <p class="card-note">Owns marketing strategy, lead pipelines, conversion ROI, and leads Gauri Gupta, Neelima, and Wasit.</p>
-          </article>
+.founder-card img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Kajal Kushwaha</h3>
-            <p class="card-post">Direct Report to Abhijeet Singh Kushwaha</p>
-            <p class="card-note">Coordinates priority workflows and direct executive deliverables.</p>
-          </article>
+.founder-body {
+  padding: 18px 20px 22px;
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Anand Gupta</h3>
-            <p class="card-post">Direct Report to Abhijeet Singh Kushwaha</p>
-            <p class="card-note">Leads finance, accounts, and reporting; Dipanshu Kushwaha reports to Anand Gupta.</p>
-          </article>
+.pill {
+  display: inline-block;
+  background: #ccfbf1;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Shaurya Deep Verma</h3>
-            <p class="card-post">Direct Report to Abhijeet Singh Kushwaha</p>
-            <p class="card-note">Leads web engineering, architecture, and cyber security.</p>
-          </article>
+/* Sections */
+.section {
+  padding: 64px 0;
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Dipanshu Kushwaha</h3>
-            <p class="card-post">Reports to Anand Gupta</p>
-            <p class="card-note">Supports accounts tracking and operational reporting under Anand Gupta.</p>
-          </article>
+.section-tint {
+  background: #e6eef2;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Gauri Gupta</h3>
-            <p class="card-post">Reports to Ahemad Rja</p>
-            <p class="card-note">Handles structured lead records and data hygiene under Ahemad Rja.</p>
-          </article>
+.section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Neelima</h3>
-            <p class="card-post">Reports to Ahemad Rja</p>
-            <p class="card-note">Manages CRM synchronization and database updates under Ahemad Rja.</p>
-          </article>
+.section-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--brand);
+}
 
-          <article class="team-card">
-            <h3 class="card-name">Wasit</h3>
-            <p class="card-post">Reports to Ahemad Rja</p>
-            <p class="card-note">Handles lead verification and quality checks under Ahemad Rja.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+}
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h4>Webnocks Global Technologies</h4>
-        <p>Build · Grow · Innovate</p>
-        <p>Operating Model: Hybrid</p>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
-          <li><a href="mailto:sales@webnocks.work">sales@webnocks.work</a></li>
-          <li>WhatsApp: +91 92364 98440</li>
-          <li>Phone: +91 70682 52052</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Social</h4>
-        <ul>
-          <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">© 2026 Webnocks Global Technologies. All rights reserved.</div>
-  </footer>
-</body>
-</html>
+/* Reporting Tree */
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-root {
+  position: relative;
+  background: var(--brand-dark);
+  color: #ffffff;
+  padding: 18px 30px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border-bottom: 4px solid #14b8a6;
+  min-width: 300px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-root .name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tree-root .post {
+  display: block;
+  font-size: 13px;
+  color: #99f6e4;
+  margin-top: 4px;
+}
+
+.tree-root::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  width: 2px;
+  height: 28px;
+  background: #64748b;
+}
+
+.tree-direct {
+  list-style: none;
+  margin: 0;
+  padding: 28px 0 0;
+  width: 100%;
+  border-top: 2px solid #64748b;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tree-node {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-node.teal {
+  border-top: 4px solid var(--brand);
+  background: #f3fbfa;
+}
+
+.tree-node.slate {
+  border-top: 4px solid #334155;
+  background: #f8fafc;
+}
+
+.tree-node.amber {
+  border-top: 4px solid var(--accent);
+  background: #fffbeb;
+}
+
+.person-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.person-post {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  margin-top: 2px;
+}
+
+.amber .person-post {
+  color: var(--accent);
+}
+
+.report-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.sub-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 0 0 14px;
+  border-top: 1px dashed var(--line);
+  border-left: 2px solid #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sub-node {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.sub-node .person-name {
+  font-size: 0.95rem;
+}
+
+.sub-node .person-post {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Team Cards */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.team-card {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.team-card.owner {
+  background: #f0fdfa;
+  border: 2px solid var(--brand);
+}
+
+.team-card.lead-amber {
+  background: #fffbeb;
+  border: 2px solid var(--accent);
+}
+
+.team-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.card-post {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.lead-amber .card-post {
+  color: var(--accent);
+}
+
+.card-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--brand-dark);
+  color: #cbd5e1;
+  padding: 48px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.footer-grid h4 {
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.footer-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-grid li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer-grid a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-grid a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  margin-top: 28px;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .tree-direct {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tree-direct {
+    grid-template-columns: 1fr;
+  }
+}
