@@ -129,7 +129,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.34);
 }
 
-/* Hero Section — Diagonal Slate-Teal Architecture */
+/* Hero Section */
 .hero {
   background:
     radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.22), transparent 42%),
@@ -207,6 +207,23 @@ body {
   font-size: 0.75rem;
   font-weight: 700;
   margin-bottom: 8px;
+}
+
+/* High-Contrast Fix for Founder Card Text */
+.wn-about .founder-card,
+.wn-about .founder-body,
+.wn-about .founder-body .card-name {
+  color: #072623 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #072623 !important;
+}
+
+.wn-about .founder-body .card-post,
+.wn-about .founder-card .card-post {
+  color: #0e6b63 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  -webkit-text-fill-color: #0e6b63 !important;
 }
 
 /* Section Rhythm */
@@ -290,7 +307,7 @@ body {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
 }
 
-/* Reporting Tree — Connector Lines */
+/* Reporting Tree */
 .tree {
   display: flex;
   flex-direction: column;
@@ -351,6 +368,8 @@ body {
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: var(--elev-card);
+  height: auto;
+  overflow: visible;
 }
 
 .person-name {
