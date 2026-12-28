@@ -1,0 +1,240 @@
+/* AI Automation Page Only — Single-Row Header, Workflow Simulator & ROI Estimator */
+.wn-automation .site-header {
+  border-bottom: 1px solid rgba(14, 107, 99, 0.16);
+  box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
+}
+
+.wn-automation .site-header .nav-wrap {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.wn-automation .site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.wn-automation .site-header .brand img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.wn-automation .site-header nav {
+  justify-self: center;
+}
+
+.wn-automation .site-header .nav-links {
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.wn-automation .site-header .nav-links a {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.wn-automation .site-header .btn-primary {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wn-automation canvas,
+.wn-automation .wn-3d-stage,
+.wn-automation .wn-3d-assembly {
+  display: none !important;
+}
+
+.wn-automation .hero {
+  padding: 56px 0 60px;
+  background:
+    radial-gradient(circle at 84% 20%, rgba(235, 196, 98, 0.2), transparent 42%),
+    linear-gradient(135deg, #041d1b 0%, #0b4f49 58%, #062825 100%);
+}
+
+.wn-automation .hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.wn-automation .hero .btn-secondary {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.wn-automation .sim-console {
+  background: rgba(5, 28, 25, 0.88);
+  border: 1px solid rgba(140, 231, 220, 0.34);
+  border-radius: 22px;
+  padding: 20px;
+  color: #e6faf7;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+}
+
+.wn-automation .sim-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.wn-automation .sim-tab {
+  border: 1px solid rgba(140, 231, 220, 0.26);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d6f7f2;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wn-automation .sim-tab.is-active,
+.wn-automation .sim-tab:hover {
+  background: linear-gradient(135deg, #15978b 0%, #0b4f49 100%);
+  border-color: #8ce7dc;
+  color: #ffffff;
+}
+
+.wn-automation .sim-trace {
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(140, 231, 220, 0.2);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.wn-automation .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.wn-automation .card {
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--elev-card);
+  border-top: 4px solid var(--teal-core);
+}
+
+.wn-automation .calc-panel {
+  margin-top: 28px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--elev-card);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+
+.wn-automation .calc-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.wn-automation .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wn-automation .field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.wn-automation .field input,
+.wn-automation .field select {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(14, 107, 99, 0.28);
+  font-family: inherit;
+  color: var(--ink-primary);
+  background: #ffffff;
+}
+
+.wn-automation .check-line {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #f2fbf9;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+}
+
+.wn-automation .brief-box {
+  background: #072623;
+  color: #e6faf7;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wn-automation .brief-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.wn-automation .brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .wn-automation .site-header .nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .wn-automation .site-header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .wn-automation .site-header .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .wn-automation .hero-grid,
+  .wn-automation .grid-3,
+  .wn-automation .calc-panel,
+  .wn-automation .calc-controls {
+    grid-template-columns: 1fr;
+  }
+}
