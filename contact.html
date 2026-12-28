@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://webnocks.online/contact.html" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="css/style.css?v=202612290100" />
-  <link rel="stylesheet" href="css/contact.css?v=202612290130" />
+  <link rel="stylesheet" href="css/contact.css?v=202612290145" />
 </head>
 <body class="wn-contact">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -51,6 +51,15 @@
       <div class="container contact-layout">
         <div class="inquiry-card">
           <h2>Inquiry Form</h2>
+
+          <div class="preset-bar" role="group" aria-label="Quick scope presets">
+            <button type="button" class="preset-btn" data-preset="aio">AIO Chatbot</button>
+            <button type="button" class="preset-btn" data-preset="sheets">Apps Script &amp; Sheet</button>
+            <button type="button" class="preset-btn" data-preset="leads">Verified Lead Pack</button>
+            <button type="button" class="preset-btn" data-preset="geo">SEO &amp; GEO Audit</button>
+            <button type="button" class="preset-btn" data-preset="partner">Partner Fulfillment</button>
+          </div>
+
           <form id="contact-inquiry-form" class="form-grid">
             <div class="field">
               <label for="full-name">Full Name *</label>
@@ -76,13 +85,56 @@
                 <option value="Managed Partner Fulfillment">Managed Partner Fulfillment</option>
               </select>
             </div>
-            <div class="field field--full">
-              <label for="brief">Project Brief *</label>
-              <textarea id="brief" name="brief" rows="5" required placeholder="Share goals, timeline, and desk preference..."></textarea>
+            <div class="field">
+              <label for="budget">Estimated Budget</label>
+              <select id="budget" name="budget">
+                <option value="Starter / Pilot">Starter / Pilot</option>
+                <option value="Growth Pack">Growth Pack</option>
+                <option value="Custom / Retainer">Custom / Retainer</option>
+                <option value="Partner / Volume">Partner / Volume</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeline">Target Timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="Immediate (48-72h)">Immediate (48–72h)</option>
+                <option value="1-2 Weeks">1–2 Weeks</option>
+                <option value="Monthly Sprint">Monthly Sprint</option>
+                <option value="Flexible">Flexible</option>
+              </select>
             </div>
             <div class="field field--full">
-              <button type="submit" class="btn btn-primary">Prepare Desk Email</button>
+              <label for="ref-url">Reference Link (Website, Sheet, or Deck)</label>
+              <input id="ref-url" name="refUrl" type="url" placeholder="https://example.com" />
+            </div>
+            <div class="field field--full">
+              <div class="check-row">
+                <label class="check-item">
+                  <input id="sample-req" type="checkbox" />
+                  Request Lead / Audit Sample
+                </label>
+                <label class="check-item">
+                  <input id="whitelabel-req" type="checkbox" />
+                  White-Label / Partner Delivery
+                </label>
+                <label class="check-item">
+                  <input id="nda-req" type="checkbox" />
+                  NDA Required
+                </label>
+              </div>
+            </div>
+            <div class="field field--full">
+              <label for="brief">Project Brief *</label>
+              <textarea id="brief" name="brief" rows="5" required placeholder="Share goals, ICP/filters, sheet rules, or media specs..."></textarea>
+            </div>
+            <div class="field field--full">
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Prepare Desk Email</button>
+                <button type="button" class="btn btn-secondary" id="wa-brief-btn">Send via WhatsApp</button>
+                <button type="button" class="btn btn-ghost" id="copy-brief-btn">Copy Summary</button>
+              </div>
               <p class="form-status" id="contact-status" aria-live="polite"></p>
+              <div class="summary-box" id="brief-summary" aria-live="polite">Brief summary will appear here as you type or click a preset.</div>
             </div>
           </form>
         </div>
@@ -98,6 +150,9 @@
           <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-secondary">
             Book Free Consultation
           </a>
+          <p class="sla-note">
+            <strong>Response SLA:</strong> Typical triage within 1 business day (IST). Scope details are used solely for routing and proposal preparation.
+          </p>
         </aside>
       </div>
     </section>
@@ -208,20 +263,92 @@
 
     const inquiryForm = document.getElementById("contact-inquiry-form");
     const contactStatus = document.getElementById("contact-status");
-    if (inquiryForm && contactStatus) {
-      inquiryForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("full-name")?.value.trim() || "";
-        const email = document.getElementById("email")?.value.trim() || "";
-        const track = document.getElementById("track")?.value || "General";
-        const brief = document.getElementById("brief")?.value.trim() || "";
-        const targetDesk = track.includes("Lead") || track.includes("SEO") ? "sales@webnocks.work" : "hello@webnocks.work";
-        const subject = encodeURIComponent(`[${track}] Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTrack: ${track}\n\n${brief}`);
-        contactStatus.textContent = `Opening mail draft to ${targetDesk}...`;
-        window.location.href = `mailto:${targetDesk}?subject=${subject}&body=${body}`;
-      });
+    const summaryBox = document.getElementById("brief-summary");
+    const trackSelect = document.getElementById("track");
+    const budgetSelect = document.getElementById("budget");
+    const timelineSelect = document.getElementById("timeline");
+    const briefInput = document.getElementById("brief");
+
+    const presets = {
+      aio: { track: "AIO Chatbots & AI Automation", brief: "Need a lead-capture AI chatbot with CRM webhook and auto-routing." },
+      sheets: { track: "Google Apps Script & Sheet Dashboards", brief: "Need Google Apps Script triggers, deduplication, and a live KPI sheet dashboard." },
+      leads: { track: "Verified Lead Sales", brief: "Need ICP-filtered, QA-verified B2B/B2C leads ready for CRM import." },
+      geo: { track: "SEO & GEO", brief: "Need technical SEO audit, JSON-LD schema, and AI answer readiness." },
+      partner: { track: "Managed Partner Fulfillment", brief: "Need white-label execution under NDA with final QA sign-off." }
+    };
+
+    function getTargetDesk() {
+      const track = trackSelect?.value || "";
+      const sample = document.getElementById("sample-req")?.checked;
+      return track.includes("Lead") || track.includes("SEO") || sample ? "sales@webnocks.work" : "hello@webnocks.work";
     }
+
+    function buildSummaryText() {
+      const name = document.getElementById("full-name")?.value.trim() || "-";
+      const email = document.getElementById("email")?.value.trim() || "-";
+      const phone = document.getElementById("phone")?.value.trim() || "-";
+      const refUrl = document.getElementById("ref-url")?.value.trim() || "-";
+      const flags = [
+        document.getElementById("sample-req")?.checked ? "Sample Requested" : "",
+        document.getElementById("whitelabel-req")?.checked ? "White-Label" : "",
+        document.getElementById("nda-req")?.checked ? "NDA" : ""
+      ].filter(Boolean).join(", ") || "Standard";
+
+      return [
+        `Desk: ${getTargetDesk()}`,
+        `Name: ${name} | Email: ${email} | Phone: ${phone}`,
+        `Track: ${trackSelect?.value || "-"} | Budget: ${budgetSelect?.value || "-"} | Timeline: ${timelineSelect?.value || "-"}`,
+        `Flags: ${flags} | Ref: ${refUrl}`,
+        `Brief: ${briefInput?.value.trim() || "-"}`
+      ].join("\n");
+    }
+
+    function syncSummary() {
+      if (summaryBox) summaryBox.textContent = buildSummaryText();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset || "";
+        const item = presets[key];
+        if (!item) return;
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (trackSelect) trackSelect.value = item.track;
+        if (briefInput && !briefInput.value.trim()) briefInput.value = item.brief;
+        syncSummary();
+      });
+    });
+
+    inquiryForm?.addEventListener("input", syncSummary);
+    inquiryForm?.addEventListener("change", syncSummary);
+
+    document.getElementById("wa-brief-btn")?.addEventListener("click", () => {
+      const text = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/919236498440?text=${text}`, "_blank", "noopener");
+      if (contactStatus) contactStatus.textContent = "Opened WhatsApp brief for +91 92364 98440.";
+    });
+
+    document.getElementById("copy-brief-btn")?.addEventListener("click", async () => {
+      const text = buildSummaryText();
+      try {
+        await navigator.clipboard.writeText(text);
+        if (contactStatus) contactStatus.textContent = "Copied brief summary to clipboard.";
+      } catch {
+        if (contactStatus) contactStatus.textContent = "Copy summary manually from the box below.";
+      }
+    });
+
+    inquiryForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("full-name")?.value.trim() || "";
+      const targetDesk = getTargetDesk();
+      const subject = encodeURIComponent(`[${trackSelect?.value || "Inquiry"}] Brief from ${name}`);
+      const body = encodeURIComponent(buildSummaryText());
+      if (contactStatus) contactStatus.textContent = `Opening mail draft to ${targetDesk}...`;
+      window.location.href = `mailto:${targetDesk}?subject=${subject}&body=${body}`;
+    });
+
+    syncSummary();
 
     const toggle = document.getElementById("chatbot-toggle");
     const panel = document.getElementById("chatbot-panel");
