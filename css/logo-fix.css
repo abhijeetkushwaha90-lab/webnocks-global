@@ -1,0 +1,12 @@
+/* Webnocks Global Technologies — Logo edge padding fix */
+header img[src*="logo.png"],
+.brand-logo img,
+.logo img,
+.site-logo img,
+a[href*="index.html"] img {
+  padding: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 6px;
+  background: transparent;
+}
