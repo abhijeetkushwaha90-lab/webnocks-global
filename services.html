@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services | Webnocks Global Technologies</title>
-  <meta name="description" content="Web engineering, SEO and GEO, AI chatbots, AI automation, Google Apps Script, sheet dashboards, verified lead sales, and partner fulfillment." />
+  <meta name="description" content="AIO chatbots, AI automation tools, Google Apps Script, sheet dashboards, verified leads, SEO & GEO, web engineering, video editing, podcast production, graphics, and partner fulfillment." />
   <link rel="canonical" href="https://webnocks.online/services.html" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="css/style.css?v=202612282350" />
-  <link rel="stylesheet" href="css/services.css?v=202612290015" />
+  <link rel="stylesheet" href="css/services.css?v=202612290100" />
 </head>
 <body class="wn-services">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -39,11 +39,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Build · Grow · Innovate</span>
-          <h1>AI, Automation, Dashboards &amp; Verified Leads</h1>
+          <span class="eyebrow">Build · Grow · Innovate · Partner Delivery</span>
+          <h1>AI Studio, Automation, Growth &amp; Creative Stack</h1>
           <p>
-            Full-stack delivery under <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director):
-            all-in-one AI chatbots, automation tools, Google Apps Script, sheet dashboards, B2B/B2C lead sales, and partner fulfillment.
+            Directed by <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director):
+            AIO chatbots, AI automation tools, Google Apps Script, sheet dashboards, verified lead sales,
+            SEO &amp; GEO, web builds, video editing, podcast production, graphics, and white-label fulfillment.
           </p>
           <div class="actions">
             <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
@@ -53,19 +54,26 @@
           </div>
         </div>
 
-        <div class="svc-3d-stage" aria-label="3D Service Automation Core">
+        <div class="svc-3d-stage" aria-label="3D Holographic Automation Craft">
+          <div class="svc-aurora" aria-hidden="true"></div>
+          <svg viewBox="0 0 380 380" width="380" height="380" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+            <circle cx="190" cy="190" r="136" fill="none" stroke="rgba(140,231,220,0.24)" stroke-dasharray="6 8" />
+            <polygon points="190,46 318,190 190,334 62,190" fill="none" stroke="rgba(235,196,98,0.32)" stroke-width="1.3" />
+          </svg>
           <div class="svc-orbit">
             <div class="svc-ring svc-ring--a"></div>
             <div class="svc-ring svc-ring--b"></div>
           </div>
           <div class="svc-core">
-            <strong>AI STACK</strong>
-            <span>Bots · Sheets · Leads</span>
+            <strong>WN STUDIO</strong>
+            <span>AI · Sheets · Media</span>
           </div>
-          <span class="svc-chip svc-chip--top">AI Chatbots</span>
+          <span class="svc-chip svc-chip--top">AIO Chatbots</span>
           <span class="svc-chip svc-chip--right">Apps Script</span>
           <span class="svc-chip svc-chip--bottom">Lead Sales</span>
-          <span class="svc-chip svc-chip--left">Dashboards</span>
+          <span class="svc-chip svc-chip--left">SEO &amp; GEO</span>
+          <span class="svc-chip svc-chip--tl">Video &amp; Pod</span>
+          <span class="svc-chip svc-chip--br">Graphics</span>
         </div>
       </div>
     </section>
@@ -74,116 +82,174 @@
       <div class="container">
         <div class="kpi-strip" aria-label="Service benchmarks">
           <div class="kpi-box">
-            <span class="kpi-num">30+</span>
-            <span class="kpi-label">Automation, QA &amp; Script Checkpoints</span>
+            <span class="kpi-num">10 Tracks</span>
+            <span class="kpi-label">AI, Sheets, Leads, Growth &amp; Creative</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-num">6 Tracks</span>
-            <span class="kpi-label">Web, AI Bots, Sheets, Leads &amp; Partner Ops</span>
+            <span class="kpi-num">30+ Checks</span>
+            <span class="kpi-label">QA, Deduplication &amp; Script Audits</span>
           </div>
           <div class="kpi-box">
             <span class="kpi-num">4 Desks</span>
             <span class="kpi-label">hello · sales · hr · admin Routing</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-num">White-Label</span>
-            <span class="kpi-label">Partner Fulfillment &amp; QA Sign-Off</span>
+            <span class="kpi-num">1 SLA</span>
+            <span class="kpi-label">In-House + Partner Fulfillment</span>
           </div>
         </div>
 
-        <div class="section-head">
-          <h2>Core Service Pillars</h2>
-          <p>Direct engineering plus managed partner fulfillment with strict quality checks.</p>
+        <div class="filter-bar" role="tablist" aria-label="Filter services">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Services</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; Automation</button>
+          <button type="button" class="filter-btn" data-filter="growth">Web, SEO/GEO &amp; Leads</button>
+          <button type="button" class="filter-btn" data-filter="creative">Video, Podcast &amp; Graphics</button>
+          <button type="button" class="filter-btn" data-filter="partner">Partner Fulfillment</button>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
+        <div class="services-grid" id="services-grid">
+          <article class="service-card" data-cat="ai">
             <span class="pill">AIO Chatbots</span>
             <h3>All-in-One AI Chatbots</h3>
-            <p>Custom lead-capture, FAQ, booking, and CRM-synced assistants for web, WhatsApp, and support desks.</p>
+            <p>Lead-capture, booking, FAQ, WhatsApp, and CRM-integrated assistants with guardrails.</p>
             <div class="card-tags">
-              <span class="card-tag">Lead Capture</span>
-              <span class="card-tag">CRM Webhook</span>
-              <span class="card-tag">24/7 Triage</span>
+              <span class="card-tag">CRM Sync</span>
+              <span class="card-tag">24/7 Intake</span>
+              <span class="card-tag">Webhooks</span>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" data-cat="ai">
             <span class="pill">AI Automation</span>
             <h3>AI Automation Tools</h3>
-            <p>End-to-end workflows for enrichment, deduplication, auto-replies, alerts, and multi-step pipeline runs.</p>
+            <p>Multi-step pipelines for lead enrichment, deduplication, auto-replies, and alerts.</p>
             <div class="card-tags">
               <span class="card-tag">Enrichment</span>
               <span class="card-tag">Deduplication</span>
-              <span class="card-tag">Auto-Routing</span>
+              <span class="card-tag">Routing</span>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" data-cat="ai">
             <span class="pill">Apps Script</span>
             <h3>Google Apps Script Engineering</h3>
-            <p>Automated triggers, Gmail/Drive parsers, PDF/invoice generators, API syncs, and scheduled reports.</p>
+            <p>Automated triggers, Gmail/Drive parsers, PDF/invoice generators, and API syncs.</p>
             <div class="card-tags">
               <span class="card-tag">Triggers</span>
               <span class="card-tag">API Sync</span>
-              <span class="card-tag">Zero-Touch</span>
+              <span class="card-tag">Reports</span>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" data-cat="ai">
             <span class="pill">Dashboards</span>
             <h3>Sheet Automation Dashboards</h3>
-            <p>Live KPI boards, revenue/pipeline trackers, inventory sheets, and automated executive summaries.</p>
+            <p>Live KPI boards, revenue/pipeline sheets, inventory trackers, and executive views.</p>
             <div class="card-tags">
               <span class="card-tag">Live KPIs</span>
-              <span class="card-tag">Forecasting</span>
-              <span class="card-tag">Access Control</span>
+              <span class="card-tag">Forecasts</span>
+              <span class="card-tag">Permissions</span>
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card" data-cat="growth">
             <span class="pill">Lead Sales</span>
             <h3>Verified Leads &amp; Intent Lists</h3>
-            <p>Segmented, cleaned, and QA-verified prospect datasets ready for outbound sales and CRM import.</p>
+            <p>Segmented, cleaned, and QA-verified B2B/B2C prospect packs ready for outreach.</p>
             <div class="card-tags">
-              <span class="card-tag">Verified Data</span>
-              <span class="card-tag">ICP Filtering</span>
+              <span class="card-tag">Verified QA</span>
+              <span class="card-tag">ICP Lists</span>
               <span class="card-tag">CRM Ready</span>
             </div>
           </article>
 
-          <article class="service-card">
-            <span class="pill">Partner Delivery</span>
-            <h3>Managed Outsourcing &amp; Fulfillment</h3>
-            <p>Coordinated execution through vetted specialists—you get one owner, one SLA, and final QA sign-off.</p>
+          <article class="service-card" data-cat="growth">
+            <span class="pill">SEO &amp; GEO</span>
+            <h3>Search &amp; AI Answer Optimization</h3>
+            <p>Technical audits, JSON-LD schema, entity structure, and organic/AI citation readiness.</p>
+            <div class="card-tags">
+              <span class="card-tag">Technical SEO</span>
+              <span class="card-tag">GEO Schema</span>
+              <span class="card-tag">Authority</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="growth">
+            <span class="pill">Web Engineering</span>
+            <h3>Websites &amp; Modular UI</h3>
+            <p>Fast, accessible websites with isolated page stylesheets and clean conversion flows.</p>
+            <div class="card-tags">
+              <span class="card-tag">Responsive</span>
+              <span class="card-tag">Isolated CSS</span>
+              <span class="card-tag">Core Web Vitals</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="creative">
+            <span class="pill">Video Editing</span>
+            <h3>Short &amp; Long-Form Video Editing</h3>
+            <p>Reels, YouTube edits, hooks, captions, pacing, color polish, and export presets.</p>
+            <div class="card-tags">
+              <span class="card-tag">Reels &amp; Shorts</span>
+              <span class="card-tag">Captions</span>
+              <span class="card-tag">Retention Cuts</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="creative">
+            <span class="pill">Podcast Production</span>
+            <h3>Podcast Editing &amp; Distribution</h3>
+            <p>Noise cleanup, leveling, show notes, audiograms, and episode-ready masters.</p>
+            <div class="card-tags">
+              <span class="card-tag">Audio Polish</span>
+              <span class="card-tag">Show Notes</span>
+              <span class="card-tag">Clips</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="creative">
+            <span class="pill">Graphics &amp; Brand</span>
+            <h3>Graphics, Thumbnails &amp; Visuals</h3>
+            <p>Ad creatives, carousels, thumbnails, pitch decks, and cohesive brand assets.</p>
+            <div class="card-tags">
+              <span class="card-tag">Creatives</span>
+              <span class="card-tag">Decks</span>
+              <span class="card-tag">Brand Kits</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-cat="partner">
+            <span class="pill">Partner Fulfillment</span>
+            <h3>Managed Outsourcing &amp; White-Label</h3>
+            <p>Delegate delivery to vetted specialists under NDA while Webnocks owns SLA and QA.</p>
             <div class="card-tags">
               <span class="card-tag">White-Label</span>
-              <span class="card-tag">SLA &amp; QA</span>
-              <span class="card-tag">Single Desk</span>
+              <span class="card-tag">NDA Briefs</span>
+              <span class="card-tag">Final QA</span>
             </div>
           </article>
         </div>
 
-        <div class="flow-grid" aria-label="Delivery and partner fulfillment workflow">
+        <div class="flow-grid" aria-label="Delivery and outsourcing workflow">
           <div class="flow-box">
             <span class="flow-step">STEP 01</span>
-            <h4>Scope &amp; Desk Routing</h4>
-            <p>Route via hello@webnocks.work or sales@webnocks.work with clear deliverables.</p>
+            <h4>Desk Intake</h4>
+            <p>Capture scope via hello@webnocks.work or sales@webnocks.work.</p>
           </div>
           <div class="flow-box">
             <span class="flow-step">STEP 02</span>
-            <h4>In-House or Partner Build</h4>
-            <p>Execute internally or assign to vetted specialists under NDA and scope brief.</p>
+            <h4>Smart Allocation</h4>
+            <p>Run in-house or assign to vetted partners with locked margins and briefs.</p>
           </div>
           <div class="flow-box">
             <span class="flow-step">STEP 03</span>
-            <h4>30+ Point QA &amp; Audit</h4>
-            <p>Verify scripts, sheet formulas, bot prompts, and lead accuracy before delivery.</p>
+            <h4>30+ Point QA</h4>
+            <p>Audit scripts, prompts, sheets, edits, and lead accuracy before release.</p>
           </div>
           <div class="flow-box">
             <span class="flow-step">STEP 04</span>
             <h4>Handover &amp; Scale</h4>
-            <p>Deploy with documentation, support options, and repeat lead/automation packs.</p>
+            <p>Deliver clean assets, SOPs, and recurring packs under one brand.</p>
           </div>
         </div>
       </div>
@@ -194,7 +260,7 @@
     <div class="container footer-cta-bar">
       <div>
         <span class="footer-kicker">Webnocks Global Technologies</span>
-        <h3>Ready to deploy AI bots, Apps Script dashboards, or verified lead packs?</h3>
+        <h3>Need AI bots, sheets, SEO/GEO, media edits, or verified leads?</h3>
       </div>
       <div class="footer-cta-actions">
         <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">Book Free Consultation</a>
@@ -206,7 +272,7 @@
       <div>
         <h4>Webnocks Global Technologies</h4>
         <p class="footer-tagline">Build · Grow · Innovate</p>
-        <p class="footer-copy">Hybrid studio uniting web engineering, SEO &amp; GEO, AI automation, sheets, and verified leads.</p>
+        <p class="footer-copy">Hybrid studio uniting AI automation, web, SEO &amp; GEO, sheets, media, and verified leads.</p>
       </div>
       <div>
         <h4>Company</h4>
@@ -271,7 +337,7 @@
   <button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">Chat with Nocky</button>
   <div class="chatbot-panel" id="chatbot-panel" aria-live="polite">
     <div class="chatbot-messages" id="chatbot-messages">
-      <div class="chatbot-msg">Hi! I am Nocky. Ask about AI bots, Apps Script, dashboards, or verified leads.</div>
+      <div class="chatbot-msg">Hi! I am Nocky. Ask about AI bots, Apps Script, sheets, SEO/GEO, media, or leads.</div>
     </div>
     <form class="chatbot-form" id="chatbot-form">
       <input type="text" id="chatbot-input" placeholder="Type your question..." required />
@@ -290,6 +356,19 @@
         } catch {
           if (phoneStatus) phoneStatus.textContent = `Copy ${num} manually.`;
         }
+      });
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const serviceCards = document.querySelectorAll(".service-card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.filter || "all";
+        filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        serviceCards.forEach((card) => {
+          const match = cat === "all" || card.dataset.cat === cat;
+          card.classList.toggle("is-hidden", !match);
+        });
       });
     });
 
