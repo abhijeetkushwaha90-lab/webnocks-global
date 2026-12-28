@@ -1,4 +1,4 @@
-/* Contact Page Only — Single-Row Header, Presets, Split Form & Desk Cards */
+/* Contact Page Only — Single-Row Header, Interactive Desk Radar & Split Form */
 .wn-contact .site-header {
   border-bottom: 1px solid rgba(14, 107, 99, 0.16);
   box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
@@ -51,10 +51,117 @@
 }
 
 .wn-contact .hero {
-  padding: 52px 0 56px;
+  padding: 54px 0 58px;
   background:
-    radial-gradient(circle at 86% 24%, rgba(140, 231, 220, 0.2), transparent 42%),
+    radial-gradient(circle at 84% 22%, rgba(235, 196, 98, 0.18), transparent 40%),
     linear-gradient(135deg, #05221f 0%, #0b4f49 58%, #072d29 100%);
+}
+
+.wn-contact .hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Signature Visual: Live Desk Signal Radar (No Orbit Ring, No Prism) */
+.wn-contact .radar-console {
+  background: rgba(5, 28, 25, 0.82);
+  border: 1px solid rgba(140, 231, 220, 0.34);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
+  color: #ffffff;
+}
+
+.wn-contact .radar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.wn-contact .radar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8ce7dc;
+  letter-spacing: 0.04em;
+}
+
+.wn-contact .radar-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: wnRadarPulse 2s infinite;
+}
+
+@keyframes wnRadarPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wn-contact .radar-pulse { animation: none; }
+}
+
+.wn-contact .radar-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wn-contact .radar-tab {
+  border: 1px solid rgba(140, 231, 220, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d6f7f2;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wn-contact .radar-tab.is-active,
+.wn-contact .radar-tab:hover {
+  background: linear-gradient(135deg, #15978b 0%, #0b4f49 100%);
+  border-color: #8ce7dc;
+  color: #ffffff;
+}
+
+.wn-contact .radar-readout {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(140, 231, 220, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.wn-contact .radar-readout strong {
+  display: block;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.wn-contact .radar-readout p {
+  margin: 6px 0 10px;
+  font-size: 0.85rem;
+  color: #c9fbf4;
+}
+
+.wn-contact .radar-meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #fff3cc;
 }
 
 .wn-contact .contact-layout {
@@ -240,6 +347,7 @@
 }
 
 @media (max-width: 960px) {
+  .wn-contact .hero-grid,
   .wn-contact .contact-layout,
   .wn-contact .form-grid {
     grid-template-columns: 1fr;
