@@ -1,4 +1,4 @@
-/* Services Page Only — Single-Row Header, 3D Hero Stage & Service Catalog */
+/* Services Page Only — Single-Row Header, 3D Craft Stage & Full Service Catalog */
 .wn-services .site-header {
   border-bottom: 1px solid rgba(14, 107, 99, 0.16);
   box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
@@ -51,12 +51,16 @@
 }
 
 .wn-services .hero {
-  padding: 56px 0 60px;
+  padding: 60px 0 64px;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(45, 212, 191, 0.22), transparent 42%),
+    linear-gradient(135deg, #05221f 0%, #0b4f49 55%, #072d29 100%);
 }
 
 .wn-services .hero-grid {
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 32px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 34px;
   align-items: center;
 }
 
@@ -66,104 +70,157 @@
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* Visible 3D Automation Stage on Services Hero */
+/* 3D Holographic Automation Craft */
 .wn-services .svc-3d-stage {
   position: relative;
-  min-height: 350px;
-  border-radius: var(--radius-xl);
+  min-height: 390px;
+  border-radius: 26px;
   background:
-    radial-gradient(circle at 50% 45%, rgba(140, 231, 220, 0.24), transparent 62%),
-    rgba(7, 38, 35, 0.55);
-  border: 1px solid rgba(140, 231, 220, 0.32);
-  box-shadow: var(--elev-hero);
+    radial-gradient(circle at 50% 50%, rgba(140, 231, 220, 0.24), transparent 64%),
+    linear-gradient(160deg, rgba(8, 43, 39, 0.95) 0%, rgba(4, 22, 20, 0.98) 100%);
+  border: 1px solid rgba(140, 231, 220, 0.35);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42), inset 0 0 36px rgba(23, 179, 165, 0.16);
   display: grid;
   place-items: center;
   overflow: hidden;
-  perspective: 900px;
+  perspective: 1000px;
+}
+
+.wn-services .svc-aurora {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(25, 179, 165, 0.35), rgba(235, 196, 98, 0.28), rgba(140, 231, 220, 0.35));
+  filter: blur(28px);
+  animation: wnAuroraSpin 18s linear infinite;
 }
 
 .wn-services .svc-orbit {
   position: absolute;
-  width: 240px;
-  height: 240px;
+  width: 280px;
+  height: 280px;
   transform-style: preserve-3d;
-  animation: wnSvcOrbit 15s linear infinite;
+  animation: wnSvcOrbit 11s linear infinite;
 }
 
 .wn-services .svc-ring {
   position: absolute;
-  inset: 12px;
+  inset: 8px;
   border-radius: 50%;
-  border: 1.5px solid rgba(140, 231, 220, 0.6);
+  border: 2px solid rgba(140, 231, 220, 0.72);
+  box-shadow: 0 0 26px rgba(140, 231, 220, 0.25);
 }
 
 .wn-services .svc-ring--a {
-  transform: rotateX(65deg) rotateY(15deg);
+  transform: rotateX(68deg) rotateY(14deg);
 }
 
 .wn-services .svc-ring--b {
   inset: 34px;
-  border-color: rgba(217, 180, 90, 0.72);
+  border-color: rgba(235, 196, 98, 0.85);
   transform: rotateY(68deg) rotateX(24deg);
 }
 
 .wn-services .svc-core {
   position: relative;
   z-index: 3;
-  width: 132px;
-  height: 132px;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #179b8f 0%, #072623 100%);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  width: 148px;
+  height: 148px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #19b3a5 0%, #062825 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 0 22px rgba(140, 231, 220, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 12px;
+  padding: 14px;
+  animation: wnCoreFloat 3.4s ease-in-out infinite;
 }
 
 .wn-services .svc-core strong {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #ffffff;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .wn-services .svc-core span {
-  font-size: 0.74rem;
-  color: #b7f2ea;
-  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #c9fbf4;
+  margin-top: 5px;
 }
 
 .wn-services .svc-chip {
   position: absolute;
   z-index: 4;
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.96);
   color: var(--teal-deep);
   font-size: 0.74rem;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
   white-space: nowrap;
 }
 
-.wn-services .svc-chip--top { top: 20px; left: 50%; transform: translateX(-50%); }
-.wn-services .svc-chip--right { right: 16px; top: 50%; transform: translateY(-50%); }
-.wn-services .svc-chip--bottom { bottom: 20px; left: 50%; transform: translateX(-50%); }
-.wn-services .svc-chip--left { left: 16px; top: 50%; transform: translateY(-50%); }
+.wn-services .svc-chip--top { top: 18px; left: 50%; transform: translateX(-50%); }
+.wn-services .svc-chip--right { right: 14px; top: 50%; transform: translateY(-50%); }
+.wn-services .svc-chip--bottom { bottom: 18px; left: 50%; transform: translateX(-50%); }
+.wn-services .svc-chip--left { left: 14px; top: 50%; transform: translateY(-50%); }
+.wn-services .svc-chip--tl { top: 68px; left: 22px; background: #e8fbf7; }
+.wn-services .svc-chip--br { bottom: 68px; right: 22px; background: #fff7df; }
 
 @keyframes wnSvcOrbit {
   0% { transform: rotateZ(0deg); }
   100% { transform: rotateZ(360deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wn-services .svc-orbit { animation: none; }
+@keyframes wnAuroraSpin {
+  0% { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(0.95); }
 }
 
-/* KPI Strip */
+@keyframes wnCoreFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wn-services .svc-orbit,
+  .wn-services .svc-aurora,
+  .wn-services .svc-core { animation: none; }
+}
+
+/* Filter Bar & KPI Strip */
+.wn-services .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.wn-services .filter-btn {
+  border: 1px solid rgba(14, 107, 99, 0.25);
+  background: #ffffff;
+  color: var(--teal-deep);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.wn-services .filter-btn.is-active,
+.wn-services .filter-btn:hover {
+  background: linear-gradient(135deg, #072623 0%, #0e6b63 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
 .wn-services .kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -172,7 +229,7 @@
 }
 
 .wn-services .kpi-box {
-  background: linear-gradient(180deg, #ffffff 0%, #f4fbf9 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f2fbf9 100%);
   border: 1px solid rgba(14, 107, 99, 0.2);
   border-radius: var(--radius-lg);
   padding: 18px 20px;
@@ -181,7 +238,7 @@
 
 .wn-services .kpi-num {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--teal-deep);
 }
@@ -193,34 +250,44 @@
   color: var(--ink-secondary);
 }
 
-/* Expanded Services Grid */
+/* Catalog Grid */
 .wn-services .services-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
 }
 
 .wn-services .service-card {
   background: var(--paper);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 22px;
   box-shadow: var(--elev-card);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wn-services .service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(7, 38, 35, 0.12);
+}
+
+.wn-services .service-card.is-hidden {
+  display: none;
 }
 
 .wn-services .service-card h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   color: var(--ink-primary);
 }
 
 .wn-services .service-card p {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: 0.92rem;
+  font-size: 0.91rem;
 }
 
 .wn-services .card-tags {
@@ -245,15 +312,15 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .wn-services .flow-box {
-  background: #072623;
+  background: linear-gradient(160deg, #072623 0%, #0d4540 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 20px;
-  border: 1px solid rgba(140, 231, 220, 0.25);
+  border: 1px solid rgba(140, 231, 220, 0.28);
 }
 
 .wn-services .flow-step {
