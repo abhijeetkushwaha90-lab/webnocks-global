@@ -28,3 +28,35 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
     return false;
   }
 };
+
+(() => {
+  function injectLogoFixCss() {
+    const head = document.head || document.getElementsByTagName("head")[0];
+    if (!head || document.getElementById("wn-logo-fix-css")) return;
+
+    const currentScript = document.currentScript;
+    let basePath = "/";
+    if (currentScript && currentScript.src) {
+      try {
+        const scriptUrl = new URL(currentScript.src);
+        basePath = scriptUrl.pathname.replace(/\/js\/wn-webhook\.js(?:\?.*)?$/, "/");
+        if (!basePath.startsWith("/")) basePath = "/" + basePath;
+        if (!basePath.endsWith("/")) basePath += "/";
+      } catch {
+        basePath = "/";
+      }
+    }
+
+    const link = document.createElement("link");
+    link.id = "wn-logo-fix-css";
+    link.rel = "stylesheet";
+    link.href = `${basePath}css/logo-fix.css?v=20261229`;
+    head.appendChild(link);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectLogoFixCss, { once: true });
+  } else {
+    injectLogoFixCss();
+  }
+})();
