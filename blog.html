@@ -3,28 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog &amp; Engineering Notes | Webnocks Global Technologies</title>
-  <meta name="description" content="Insights from Webnocks Global Technologies on web development, SEO and GEO architecture, workflow automation, CRM hygiene, and verified lead QA." />
-  <meta name="robots" content="index, follow" />
+  <title>Blog | Webnocks Global Technologies</title>
+  <meta name="description" content="Engineering, SEO and GEO, and automation notes from Webnocks Global Technologies." />
   <link rel="canonical" href="https://webnocks.online/blog.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Blog &amp; Engineering Notes | Webnocks Global Technologies" />
-  <meta property="og:description" content="Practical architecture notes on web security, AI search visibility, automation pipelines, and lead verification." />
-  <meta property="og:url" content="https://webnocks.online/blog.html" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="stylesheet" href="css/style.css?v=202612282330" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "Webnocks Global Technologies Blog",
-      "url": "https://webnocks.online/blog.html",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Webnocks Global Technologies"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="css/style.css?v=202612282350" />
+  <link rel="stylesheet" href="css/blog.css?v=202612282351" />
 </head>
 <body class="wn-blog">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -55,27 +39,24 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Webnocks Global Technologies · Editorial &amp; Systems</span>
+          <span class="eyebrow">Webnocks Global Technologies · Blog</span>
           <h1>Engineering, SEO &amp; GEO, and Automation Notes</h1>
           <p>
-            Field notes led under <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director),
-            covering resilient web builds, generative search readiness, CRM routing, and verified lead operations.
+            Practical notes led under <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director).
           </p>
           <div class="actions">
             <a href="contact.html#project-form" class="btn btn-primary">Start Your Project</a>
-            <a href="services.html" class="btn btn-secondary">Explore Services</a>
+            <a href="about.html#mail-routing" class="btn btn-secondary">Direct Mail Desk</a>
           </div>
         </div>
 
-        <aside class="founder-card">
-          <div class="founder-body">
-            <span class="pill">Desk Routing</span>
-            <h2 class="card-name">Need a Specific Team?</h2>
-            <p class="card-post">hello · sales · hr · admin</p>
-            <p class="card-note">
-              Filter articles below or jump straight to our smart mail draft picker to route your note to the right desk.
-            </p>
-          </div>
+        <aside class="wn-blog-hero-card">
+          <span class="pill">Editorial Desk</span>
+          <h2 class="card-name">Focused Notes Only</h2>
+          <p class="card-post">Web · SEO &amp; GEO · Automation · QA</p>
+          <p class="card-note">
+            Read articles here; for desk routing and mail drafts, visit the About page.
+          </p>
         </aside>
       </div>
     </section>
@@ -84,7 +65,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Published Notes</h2>
-          <p>Filter by discipline or search keywords to open a clean reader view.</p>
+          <p>Filter by topic or search to open an article in the reader modal.</p>
         </div>
 
         <div class="wn-blog-controls">
@@ -98,67 +79,6 @@
         </div>
 
         <div class="wn-blog-grid" id="blog-grid"></div>
-      </div>
-    </section>
-
-    <section class="section wn-routing-section" id="mail-routing">
-      <div class="container">
-        <div class="section-head">
-          <h2>Smart Direct-Mail Draft Picker</h2>
-          <p>Pick a topic to auto-fill recipient, subject, and body before opening mail.</p>
-        </div>
-
-        <div class="wn-preset-grid" role="tablist" aria-label="Email Topics">
-          <button type="button" class="wn-preset-btn is-active" data-preset="hello">
-            <span class="wn-preset-head">General Info</span>
-            <span class="wn-preset-addr">hello@webnocks.work</span>
-            <span class="wn-preset-desc">Questions on articles, services, or timelines.</span>
-          </button>
-          <button type="button" class="wn-preset-btn" data-preset="buy">
-            <span class="wn-preset-head">Buy / Quote</span>
-            <span class="wn-preset-addr">sales@webnocks.work</span>
-            <span class="wn-preset-desc">Request web, SEO/GEO, or automation scope.</span>
-          </button>
-          <button type="button" class="wn-preset-btn" data-preset="sell">
-            <span class="wn-preset-head">Sell / Partner</span>
-            <span class="wn-preset-addr">sales@webnocks.work</span>
-            <span class="wn-preset-desc">Share vendor offers or commercial partnerships.</span>
-          </button>
-          <button type="button" class="wn-preset-btn" data-preset="hr">
-            <span class="wn-preset-head">Careers / HR</span>
-            <span class="wn-preset-addr">hr@webnocks.work</span>
-            <span class="wn-preset-desc">Apply for roles or freelance panels.</span>
-          </button>
-          <button type="button" class="wn-preset-btn" data-preset="admin">
-            <span class="wn-preset-head">Founder / Admin</span>
-            <span class="wn-preset-addr">admin@webnocks.work</span>
-            <span class="wn-preset-desc">Direct note for Abhijeet Singh Kushwaha.</span>
-          </button>
-        </div>
-
-        <div class="wn-draft-box">
-          <div class="wn-draft-meta">
-            <div class="wn-field">
-              <label for="draft-to">Recipient Desk</label>
-              <input type="text" id="draft-to" value="hello@webnocks.work" readonly />
-            </div>
-            <div class="wn-field">
-              <label for="draft-subject">Auto-Filled Subject</label>
-              <input type="text" id="draft-subject" />
-            </div>
-          </div>
-          <div class="wn-field">
-            <label for="draft-body">Auto-Filled Draft Body</label>
-            <textarea id="draft-body"></textarea>
-          </div>
-          <div class="wn-draft-actions">
-            <a id="draft-mailto-link" href="mailto:hello@webnocks.work" class="btn btn-primary">Open in Mail App</a>
-            <a id="draft-gmail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@webnocks.work" target="_blank" rel="noopener" class="btn btn-ghost">Open in Gmail Web</a>
-            <button type="button" id="draft-copy-btn" class="btn btn-ghost">Copy Draft</button>
-            <button type="button" id="draft-reset-btn" class="btn btn-ghost">Reset Draft</button>
-            <span class="wn-copy-status" id="draft-status" aria-live="polite"></span>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -185,12 +105,12 @@
       </div>
       <div class="footer-cta-actions">
         <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">Book Free Consultation</a>
-        <a href="#mail-routing" class="btn btn-secondary">Pick Mail Draft</a>
+        <a href="about.html#mail-routing" class="btn btn-secondary">Direct Mail Desk</a>
       </div>
     </div>
 
     <div class="container footer-grid">
-      <div class="footer-brand-col">
+      <div>
         <h4>Webnocks Global Technologies</h4>
         <p class="footer-tagline">Build · Grow · Innovate</p>
         <p class="footer-copy">Hybrid studio uniting development, SEO &amp; GEO, automation, data governance, and verified lead QA.</p>
@@ -206,17 +126,17 @@
         </ul>
       </div>
       <div>
-        <h4>Inbox Routing</h4>
+        <h4>Desks</h4>
         <ul>
-          <li><a href="#mail-routing" data-select-preset="hello"><strong>Info:</strong> hello@webnocks.work</a></li>
-          <li><a href="#mail-routing" data-select-preset="buy"><strong>Buy / Quote:</strong> sales@webnocks.work</a></li>
-          <li><a href="#mail-routing" data-select-preset="hr"><strong>Careers:</strong> hr@webnocks.work</a></li>
-          <li><a href="#mail-routing" data-select-preset="admin"><strong>Admin:</strong> admin@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">hello@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">sales@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">hr@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">admin@webnocks.work</a></li>
         </ul>
       </div>
       <div>
         <h4>Connect</h4>
-        <ul class="footer-contact-list">
+        <ul>
           <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
           <li>
             <strong>+91 92364 98440</strong>
@@ -258,7 +178,7 @@
   <button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">Chat with Nocky</button>
   <div class="chatbot-panel" id="chatbot-panel" aria-live="polite">
     <div class="chatbot-messages" id="chatbot-messages">
-      <div class="chatbot-msg">Hi! I am Nocky. Ask me about our blog notes, SEO &amp; GEO, or routing desks.</div>
+      <div class="chatbot-msg">Hi! I am Nocky. Ask about our blog notes, SEO &amp; GEO, or automation.</div>
     </div>
     <form class="chatbot-form" id="chatbot-form">
       <input type="text" id="chatbot-input" placeholder="Type your question..." required />
@@ -393,54 +313,6 @@
     }
     renderPosts();
 
-    const presets = {
-      hello: { to: "hello@webnocks.work", subject: "General Inquiry — Webnocks Global Technologies", body: "Hello Webnocks Team,\n\nI read your blog notes and would like to connect.\n\nName:" },
-      buy: { to: "sales@webnocks.work", subject: "Project Proposal — Web, SEO/GEO, or Automation", body: "Hello Sales Desk,\n\nI would like a quote for:\n\nName:" },
-      sell: { to: "sales@webnocks.work", subject: "Partnership Pitch — Webnocks Global Technologies", body: "Hello Sales Desk,\n\nSharing a partnership or vendor proposal:\n\nName:" },
-      hr: { to: "hr@webnocks.work", subject: "Career / Freelance Application", body: "Hello HR Desk,\n\nSharing my profile and portfolio:\n\nName:" },
-      admin: { to: "admin@webnocks.work", subject: "Direct Note for Managing Director", body: "Hello Admin Desk,\n\nDirect note for Abhijeet Singh Kushwaha:\n\nName:" }
-    };
-    let currentPreset = "hello";
-    const draftTo = document.getElementById("draft-to");
-    const draftSubject = document.getElementById("draft-subject");
-    const draftBody = document.getElementById("draft-body");
-    const mailtoLink = document.getElementById("draft-mailto-link");
-    const gmailLink = document.getElementById("draft-gmail-link");
-    const copyBtn = document.getElementById("draft-copy-btn");
-    const resetBtn = document.getElementById("draft-reset-btn");
-    const statusEl = document.getElementById("draft-status");
-
-    function syncDraftUrls() {
-      const to = (draftTo?.value || "hello@webnocks.work").trim();
-      const su = draftSubject?.value || "";
-      const body = draftBody?.value || "";
-      if (mailtoLink) mailtoLink.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-      if (gmailLink) gmailLink.href = `https://mail.google.com/mail/?view=cm&tf=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-    }
-    function applyPreset(key) {
-      currentPreset = presets[key] ? key : "hello";
-      const d = presets[currentPreset];
-      document.querySelectorAll(".wn-preset-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.preset === currentPreset));
-      if (draftTo) draftTo.value = d.to;
-      if (draftSubject) draftSubject.value = d.subject;
-      if (draftBody) draftBody.value = d.body;
-      if (statusEl) statusEl.textContent = "";
-      syncDraftUrls();
-    }
-    document.querySelectorAll(".wn-preset-btn").forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
-    document.querySelectorAll("[data-select-preset]").forEach((a) => a.addEventListener("click", () => applyPreset(a.dataset.selectPreset)));
-    [draftSubject, draftBody].forEach((el) => el && el.addEventListener("input", syncDraftUrls));
-    if (copyBtn) copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(`To: ${draftTo.value}\nSubject: ${draftSubject.value}\n\n${draftBody.value}`);
-        if (statusEl) statusEl.textContent = "Draft copied.";
-      } catch {
-        if (statusEl) statusEl.textContent = "Copy manually.";
-      }
-    });
-    if (resetBtn) resetBtn.addEventListener("click", () => { applyPreset(currentPreset); if (statusEl) statusEl.textContent = "Draft reset."; });
-    applyPreset("hello");
-
     const phoneStatus = document.getElementById("phone-copy-status");
     document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -472,7 +344,7 @@
         const q = input.value.trim();
         if (!q) return;
         addMsg("You", q);
-        addMsg("Nocky", "Use the Smart Direct-Mail Draft Picker above or WhatsApp +91 92364 98440.");
+        addMsg("Nocky", "Visit About for Direct Mail Desk or message WhatsApp +91 92364 98440.");
         input.value = "";
       });
     }
