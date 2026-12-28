@@ -1,286 +1,292 @@
-/* Services Page Only — Single-Row Header, Readable Hero, 3D Art & Boxed Cards */
-.wn-services .site-header {
-  border-bottom: 1px solid rgba(14, 107, 99, 0.16);
-  box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Webnocks Global Technologies</title>
+  <meta name="description" content="Web engineering, SEO and GEO architecture, automation systems, and verified lead QA from Webnocks Global Technologies." />
+  <link rel="canonical" href="https://webnocks.online/services.html" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" href="css/style.css?v=202612282350" />
+  <link rel="stylesheet" href="css/services.css?v=202612282359" />
+</head>
+<body class="wn-services">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-.wn-services .site-header .nav-wrap {
-  min-height: 76px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 20px;
-}
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="40" height="40" />
+        <span>Webnocks Global Technologies</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+        Book Free Consultation
+      </a>
+    </div>
+  </header>
 
-.wn-services .site-header .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Build · Grow · Innovate</span>
+          <h1>Services &amp; Delivery Tracks</h1>
+          <p>
+            Web engineering, search &amp; AI visibility (SEO &amp; GEO), workflow automation, and verified lead QA under
+            <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director).
+          </p>
+          <div class="actions">
+            <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+              Book Free Consultation
+            </a>
+            <a href="pricing.html" class="btn btn-secondary">View Pricing</a>
+          </div>
+        </div>
 
-.wn-services .site-header .brand img {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  object-fit: contain;
-  background: #ffffff;
-  padding: 3px;
-  border-radius: 10px;
-}
+        <aside class="svc-panel">
+          <div class="svc-3d-badge">
+            <strong>3D AUTOMATION DESK</strong>
+            <span>30+ Scope Modules</span>
+          </div>
+          <span class="pill">Desk Routing</span>
+          <h2>Direct Team Allocation</h2>
+          <p>Every engagement routes to the right desk so scopes and timelines stay clear.</p>
+          <ul class="svc-list">
+            <li>hello@webnocks.work — General &amp; Project Intake</li>
+            <li>sales@webnocks.work — Proposals &amp; Audits</li>
+            <li>hr@webnocks.work — Careers &amp; Partnerships</li>
+            <li>admin@webnocks.work — Leadership &amp; Governance</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
 
-.wn-services .site-header nav {
-  justify-self: center;
-}
+    <section class="section">
+      <div class="container">
+        <div class="kpi-strip" aria-label="Service benchmarks">
+          <div class="kpi-box">
+            <span class="kpi-num">30+</span>
+            <span class="kpi-label">Automation &amp; QA Checkpoints</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">4 Desks</span>
+            <span class="kpi-label">Dedicated Routing Queues</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">100%</span>
+            <span class="kpi-label">Modular Page CSS Isolation</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">24/7</span>
+            <span class="kpi-label">Async Intake &amp; Desk Support</span>
+          </div>
+        </div>
 
-.wn-services .site-header .nav-links {
-  gap: 18px;
-  flex-wrap: nowrap;
-}
+        <div class="section-head">
+          <h2>Core Service Pillars</h2>
+          <p>Modular execution tailored for global and Indian businesses.</p>
+        </div>
 
-.wn-services .site-header .nav-links a {
-  white-space: nowrap;
-  font-size: 0.92rem;
-}
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="pill">Web Engineering</span>
+            <h3>Responsive Websites &amp; UI</h3>
+            <p>Clean semantic HTML, isolated page stylesheets, fast load times, and accessible navigation.</p>
+            <div class="card-tags">
+              <span class="card-tag">Semantic HTML</span>
+              <span class="card-tag">Isolated CSS</span>
+              <span class="card-tag">Core Web Vitals</span>
+            </div>
+          </article>
 
-.wn-services .site-header .btn-primary {
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+          <article class="service-card">
+            <span class="pill">SEO &amp; GEO</span>
+            <h3>Search &amp; AI Answer Readiness</h3>
+            <p>Technical audits, structured JSON-LD schema, and clear entity architecture for organic growth.</p>
+            <div class="card-tags">
+              <span class="card-tag">JSON-LD</span>
+              <span class="card-tag">Entity Graph</span>
+              <span class="card-tag">Technical Audit</span>
+            </div>
+          </article>
 
-.wn-services .hero {
-  padding: 56px 0 60px;
-}
+          <article class="service-card">
+            <span class="pill">Automation &amp; QA</span>
+            <h3>CRM Routing &amp; Lead Hygiene</h3>
+            <p>Deduplicated datasets, validated intake forms, and auditable lead verification pipelines.</p>
+            <div class="card-tags">
+              <span class="card-tag">Deduplication</span>
+              <span class="card-tag">CRM Sync</span>
+              <span class="card-tag">Payload QA</span>
+            </div>
+          </article>
+        </div>
 
-.wn-services .hero-grid {
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
-  align-items: center;
-}
+        <div class="flow-grid" aria-label="Delivery workflow">
+          <div class="flow-box">
+            <span class="flow-step">STEP 01</span>
+            <h4>Scope &amp; Audit</h4>
+            <p>Baseline review of UI, SEO/GEO signals, and routing gaps.</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-step">STEP 02</span>
+            <h4>Modular Build</h4>
+            <p>Page-scoped CSS and clean components without global bloat.</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-step">STEP 03</span>
+            <h4>Pipeline QA</h4>
+            <p>Form validation, desk tags, and deduplication checks.</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-step">STEP 04</span>
+            <h4>Launch &amp; Handover</h4>
+            <p>Cache-busted release and direct desk documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-.wn-services .hero .btn-secondary,
-.wn-services .hero a:not(.btn) {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
-}
+  <footer class="site-footer">
+    <div class="container footer-cta-bar">
+      <div>
+        <span class="footer-kicker">Webnocks Global Technologies</span>
+        <h3>Ready to scale web engineering, SEO &amp; GEO, or automated pipelines?</h3>
+      </div>
+      <div class="footer-cta-actions">
+        <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">Book Free Consultation</a>
+        <a href="about.html#mail-routing" class="btn btn-secondary">Direct Mail Desk</a>
+      </div>
+    </div>
 
-/* 3D Service Cube & Desk Panel */
-.wn-services .svc-panel {
-  position: relative;
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--teal-deep);
-  border-radius: var(--radius-xl);
-  padding: 26px;
-  box-shadow: var(--elev-hero);
-  overflow: hidden;
-}
+    <div class="container footer-grid">
+      <div>
+        <h4>Webnocks Global Technologies</h4>
+        <p class="footer-tagline">Build · Grow · Innovate</p>
+        <p class="footer-copy">Hybrid studio uniting development, SEO &amp; GEO, automation, data governance, and verified lead QA.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Desks</h4>
+        <ul>
+          <li><a href="about.html#mail-routing">hello@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">sales@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">hr@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">admin@webnocks.work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
+          <li>
+            <strong>+91 92364 98440</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="https://wa.me/919236498440" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="wn-chip-link" href="tel:+919236498440">Call</a>
+              <a class="wn-chip-link" href="sms:+919236498440">SMS</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 92364 98440">Copy</button>
+            </div>
+          </li>
+          <li>
+            <strong>+91 70682 52052</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="tel:+917068252052">Call</a>
+              <a class="wn-chip-link" href="sms:+917068252052">SMS</a>
+              <a class="wn-chip-link" href="https://wa.me/917068252052" target="_blank" rel="noopener">WhatsApp</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 70682 52052">Copy</button>
+            </div>
+          </li>
+          <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram · @webnocks.work</a></li>
+          <li><a href="https://www.linkedin.com/in/webnocks-work-a547a1453/" target="_blank" rel="noopener">LinkedIn · Webnocks Work</a></li>
+        </ul>
+        <p class="wn-device-note" id="phone-copy-status" aria-live="polite"></p>
+      </div>
+    </div>
 
-.wn-services .svc-3d-badge {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #072623 0%, #0e6b63 100%);
-  color: #ffffff;
-  transform: perspective(700px) rotateX(4deg);
-}
+    <div class="container footer-bottom-bar">
+      <span>© 2026 Webnocks Global Technologies. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="contact.html">Contact</a>
+        <span>·</span>
+        <a href="about.html">Leadership</a>
+        <span>·</span>
+        <a href="services.html">Services</a>
+      </div>
+    </div>
+  </footer>
 
-.wn-services .svc-3d-badge strong {
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
-}
+  <button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">Chat with Nocky</button>
+  <div class="chatbot-panel" id="chatbot-panel" aria-live="polite">
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chatbot-msg">Hi! I am Nocky. Ask about our services, SEO &amp; GEO, or automation.</div>
+    </div>
+    <form class="chatbot-form" id="chatbot-form">
+      <input type="text" id="chatbot-input" placeholder="Type your question..." required />
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </div>
 
-.wn-services .svc-3d-badge span {
-  font-size: 0.78rem;
-  color: #b7f2ea;
-}
+  <script>
+    const phoneStatus = document.getElementById("phone-copy-status");
+    document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.copyPhone || "";
+        try {
+          await navigator.clipboard.writeText(num);
+          if (phoneStatus) phoneStatus.textContent = `Copied ${num}.`;
+        } catch {
+          if (phoneStatus) phoneStatus.textContent = `Copy ${num} manually.`;
+        }
+      });
+    });
 
-.wn-services .svc-panel h2 {
-  margin: 8px 0 10px;
-  font-size: 1.25rem;
-  color: var(--teal-deep);
-}
-
-.wn-services .svc-panel p {
-  margin: 0 0 14px;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-}
-
-.wn-services .svc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.wn-services .svc-list li {
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  background: #f2fbf9;
-  border: 1px solid rgba(14, 107, 99, 0.16);
-  font-size: 0.9rem;
-  color: var(--teal-deep);
-  font-weight: 600;
-}
-
-/* KPI / Figure Strip (30+ Figures & Scope Boxes) */
-.wn-services .kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.wn-services .kpi-box {
-  background: linear-gradient(180deg, #ffffff 0%, #f4fbf9 100%);
-  border: 1px solid rgba(14, 107, 99, 0.2);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  box-shadow: var(--elev-card);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.wn-services .kpi-box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(7, 38, 35, 0.12);
-}
-
-.wn-services .kpi-num {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--teal-deep);
-  line-height: 1.15;
-}
-
-.wn-services .kpi-label {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.85rem;
-  color: var(--ink-secondary);
-}
-
-/* Service Pillars Grid */
-.wn-services .services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.wn-services .service-card {
-  background: var(--paper);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--elev-card);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.wn-services .service-card h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--ink-primary);
-}
-
-.wn-services .service-card p {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-}
-
-.wn-services .card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.wn-services .card-tag {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--teal-deep);
-  background: #eaf7f4;
-  border-radius: var(--radius-pill);
-  padding: 4px 10px;
-}
-
-/* Workflow Box Strip */
-.wn-services .flow-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.wn-services .flow-box {
-  background: #072623;
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  border: 1px solid rgba(140, 231, 220, 0.25);
-}
-
-.wn-services .flow-step {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #8ce7dc;
-  letter-spacing: 0.06em;
-}
-
-.wn-services .flow-box h4 {
-  margin: 6px 0 6px;
-  font-size: 1rem;
-}
-
-.wn-services .flow-box p {
-  margin: 0;
-  font-size: 0.84rem;
-  color: #d6f3ef;
-}
-
-@media (max-width: 1024px) {
-  .wn-services .site-header .nav-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .wn-services .site-header nav {
-    order: 3;
-    width: 100%;
-  }
-
-  .wn-services .site-header .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .wn-services .kpi-strip,
-  .wn-services .flow-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 960px) {
-  .wn-services .hero-grid,
-  .wn-services .services-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .wn-services .kpi-strip,
-  .wn-services .flow-grid {
-    grid-template-columns: 1fr;
-  }
-}
+    const toggle = document.getElementById("chatbot-toggle");
+    const panel = document.getElementById("chatbot-panel");
+    const form = document.getElementById("chatbot-form");
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    function addMsg(who, text) {
+      if (!messages) return;
+      const div = document.createElement("div");
+      div.className = "chatbot-msg";
+      const b = document.createElement("strong");
+      b.textContent = `${who}: `;
+      div.append(b, document.createTextNode(text));
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+    if (toggle && panel && form && input && messages) {
+      toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(panel.classList.toggle("open"))));
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        addMsg("You", q);
+        addMsg("Nocky", "Visit About for Direct Mail Desk or message WhatsApp +91 92364 98440.");
+        input.value = "";
+      });
+    }
+  </script>
+</body>
+</html>
