@@ -57,7 +57,7 @@
           <div class="recovery-actions">
             <button type="button" class="btn btn-secondary" id="pause-redirect-btn">Pause Redirect</button>
             <button type="button" class="btn btn-ghost" id="copy-report-btn">Copy Broken Link Report</button>
-            <a href="mailto:hello@webnocks.work?subject=Broken%20Link%20Report" class="btn btn-primary">Report via Email</a>
+            <a href="mailto:hello@webnocks.work?subject=Broken%20Link%20Report" class="btn btn-primary" id="email-report-link">Report via Email</a>
           </div>
         </div>
       </div>
@@ -210,6 +210,7 @@
     </form>
   </div>
 
+  <script src="js/wn-webhook.js?v=202612290340"></script>
   <script>
     const brokenEl = document.getElementById("broken-path-display");
     const currentPath = window.location.pathname + window.location.search;
@@ -237,11 +238,27 @@
       if (statusEl) statusEl.textContent = paused ? "Auto-redirect paused." : `Auto-redirect to Home in ${seconds}s.`;
     });
 
+    function build404Report() {
+      return `404 Report | Path: ${currentPath || "/404"} | URL: ${window.location.href} | Referrer: ${document.referrer || "direct"}`;
+    }
+
+    const emailLink = document.getElementById("email-report-link");
+    if (emailLink) {
+      emailLink.href = `mailto:hello@webnocks.work?subject=${encodeURIComponent("Broken Link Report")}&body=${encodeURIComponent(build404Report())}`;
+    }
+
     document.getElementById("copy-report-btn")?.addEventListener("click", async () => {
-      const report = `404 Report | URL: ${window.location.href} | Referrer: ${document.referrer || "direct"}`;
+      const report = build404Report();
+      if (window.wnLogEvent) {
+        window.wnLogEvent({
+          eventType: "404_broken_link",
+          desk: "hello@webnocks.work",
+          summary: report
+        });
+      }
       try {
         await navigator.clipboard.writeText(report);
-        if (statusEl) statusEl.textContent = "Copied broken link report.";
+        if (statusEl) statusEl.textContent = "Copied broken link report & logged.";
       } catch {
         if (statusEl) statusEl.textContent = report;
       }
