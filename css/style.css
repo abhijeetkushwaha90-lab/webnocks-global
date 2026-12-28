@@ -2,7 +2,7 @@
 :root {
   --canvas: #f6f8f7;
   --paper: #ffffff;
-  --ink-primary: #102a27;
+  --ink-primary: #072623;
   --ink-secondary: #4a605d;
   --ink-muted: #6c807d;
   --teal-core: #0e6b63;
@@ -213,17 +213,17 @@ body {
 .wn-about .founder-card,
 .wn-about .founder-body,
 .wn-about .founder-body .card-name {
-  color: #072623 !important;
-  opacity: 1 !important;
-  -webkit-text-fill-color: #072623 !important;
+  color: #072623;
+  opacity: 1;
+  -webkit-text-fill-color: #072623;
 }
 
 .wn-about .founder-body .card-post,
 .wn-about .founder-card .card-post {
-  color: #0e6b63 !important;
-  opacity: 1 !important;
-  font-weight: 700 !important;
-  -webkit-text-fill-color: #0e6b63 !important;
+  color: #0e6b63;
+  opacity: 1;
+  font-weight: 700;
+  -webkit-text-fill-color: #0e6b63;
 }
 
 /* Section Rhythm */
@@ -285,6 +285,23 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   color: #cbece7;
+}
+
+.wn-trust-pillars {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: 0.85rem;
+  color: #cbece7;
+}
+
+.wn-trust-pillars span {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .wn-trust-cta {
