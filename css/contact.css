@@ -1,4 +1,4 @@
-/* Contact Page Only — Single-Row Header, Split Inquiry Layout & Desk Cards */
+/* Contact Page Only — Single-Row Header, Presets, Split Form & Desk Cards */
 .wn-contact .site-header {
   border-bottom: 1px solid rgba(14, 107, 99, 0.16);
   box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
@@ -75,8 +75,33 @@
 
 .wn-contact .inquiry-card h2,
 .wn-contact .desk-card h2 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--ink-primary);
+}
+
+.wn-contact .preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wn-contact .preset-btn {
+  border: 1px solid rgba(14, 107, 99, 0.28);
+  background: #f2fbf9;
+  color: var(--teal-deep);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wn-contact .preset-btn:hover,
+.wn-contact .preset-btn.is-active {
+  background: var(--teal-deep);
+  color: #ffffff;
+  border-color: var(--teal-deep);
 }
 
 .wn-contact .form-grid {
@@ -121,9 +146,50 @@
   outline-offset: 1px;
 }
 
+.wn-contact .check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #f6fbfa;
+  border: 1px solid rgba(14, 107, 99, 0.16);
+}
+
+.wn-contact .check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--teal-deep);
+  font-weight: 600;
+}
+
+.wn-contact .check-item input {
+  width: auto;
+}
+
+.wn-contact .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.wn-contact .summary-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #072623;
+  color: #e6faf7;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  border: 1px solid rgba(140, 231, 220, 0.25);
+}
+
 .wn-contact .desk-list {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   padding: 0;
   display: grid;
   gap: 10px;
@@ -138,8 +204,18 @@
   color: var(--teal-deep);
 }
 
+.wn-contact .sla-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #fff9e8;
+  border: 1px solid rgba(217, 180, 90, 0.45);
+  color: #4a3a0d;
+  font-size: 0.84rem;
+}
+
 .wn-contact .form-status {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--teal-deep);
