@@ -30,7 +30,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
 };
 
 (() => {
-  // 1. यदि URL के आखिर में stray bracket/punctuation लगा हो तो तुरंत साफ करें
+  // 1. URL के आखिर में stray bracket/punctuation हो तो तुरंत साफ करें
   const cleanMatch = window.location.pathname.match(/^(.*\.[a-z0-9]+)[\]\)\}>.,;:'"]+$/i);
   if (cleanMatch && !window.__WN_PATH_CLEANED__) {
     window.__WN_PATH_CLEANED__ = true;
@@ -91,19 +91,23 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
       style.id = "wn-a11y-css";
       style.textContent = `
         :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-          outline: 2px solid #0f766e;
+          outline: 2px solid #5eead4;
           outline-offset: 2px;
         }
         .wn-compliance-bar {
-          margin-top: 24px;
+          margin-top: 16px;
           padding: 16px 20px;
-          border-top: 1px solid rgba(15, 23, 42, 0.14);
+          border-top: 1px solid rgba(255, 255, 255, 0.18);
+          background: #0b2b26;
+          color: #f1f5f9;
           font-size: 13px;
           line-height: 1.55;
         }
         .wn-compliance-bar a {
+          color: #5eead4;
           margin-right: 14px;
           text-decoration: underline;
+          font-weight: 600;
         }
       `;
       head.appendChild(style);
@@ -118,7 +122,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
       if (el.dataset.wnDisclosureAdded) return;
       const note = document.createElement("p");
       note.className = "wn-brief-note";
-      note.style.cssText = "font-size:12px;opacity:0.85;margin-top:8px;";
+      note.style.cssText = "font-size:12px;opacity:0.9;margin-top:8px;";
       note.textContent =
         `Briefs may be logged via Google Apps Script/Sheets for scoping (${COMPLIANCE.regions}). ` +
         `No payment card data should be submitted here.`;
@@ -144,7 +148,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
         <a href="${basePath}${COMPLIANCE.subprocessorsUrl}">Sub-processors</a>
         <span>Desk: <a href="mailto:${COMPLIANCE.contactEmail}">${COMPLIANCE.contactEmail}</a></span>
       </div>
-      <div style="margin-top:6px;opacity:0.85;">
+      <div style="margin-top:6px;opacity:0.9;">
         Briefs may be processed via Google Workspace/Sheets for scoping. Taxes (GST/VAT/Sales Tax), currency (AUD/USD/GBP/CAD), and governing law follow the MSA. Updated: ${COMPLIANCE.updated}.
       </div>
     `;
