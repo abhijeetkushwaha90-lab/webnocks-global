@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://webnocks.online/blog.html" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="css/style.css?v=202612282350" />
-  <link rel="stylesheet" href="css/blog.css?v=202612282351" />
+  <link rel="stylesheet" href="css/blog.css?v=202612282359" />
 </head>
 <body class="wn-blog">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -50,11 +50,11 @@
           </div>
         </div>
 
-        <aside class="wn-blog-hero-card">
+        <aside class="wn-blog-hero-card" style="background:#ffffff;color:#072623;">
           <span class="pill">Editorial Desk</span>
-          <h2 class="card-name">Focused Notes Only</h2>
-          <p class="card-post">Web · SEO &amp; GEO · Automation · QA</p>
-          <p class="card-note">
+          <h2 class="card-name" style="color:#072623;">Focused Notes Only</h2>
+          <p class="card-post" style="color:#0e6b63;">Web · SEO &amp; GEO · Automation · QA</p>
+          <p class="card-note" style="color:#4a605d;">
             Read articles here; for desk routing and mail drafts, visit the About page.
           </p>
         </aside>
@@ -78,7 +78,37 @@
           <input type="search" id="blog-search" class="wn-search-input" placeholder="Search notes..." aria-label="Search articles" />
         </div>
 
-        <div class="wn-blog-grid" id="blog-grid"></div>
+        <div class="wn-blog-grid" id="blog-grid">
+          <article class="wn-post-card">
+            <div class="wn-post-meta">SEO &amp; GEO · 4 min read</div>
+            <h3>Structuring Pages for Search Engines and AI Answers</h3>
+            <p class="wn-post-excerpt">Why clean headings, entity consistency, and JSON-LD schema improve both organic rankings and generative citations.</p>
+            <div class="wn-post-footer">
+              <span>Dipanshu Kushwaha</span>
+              <button type="button" class="btn btn-ghost" data-open-post="geo-schema">Read Note</button>
+            </div>
+          </article>
+
+          <article class="wn-post-card">
+            <div class="wn-post-meta">Automation &amp; Security · 5 min read</div>
+            <h3>Safe CRM Routing &amp; XSS-Free Browser Interfaces</h3>
+            <p class="wn-post-excerpt">Preventing malformed payloads, enforcing safe DOM rendering, and keeping intake pipelines auditable from form to CRM.</p>
+            <div class="wn-post-footer">
+              <span>Kajal Kushwaha &amp; Shaurya Deep Verma</span>
+              <button type="button" class="btn btn-ghost" data-open-post="automation-hardening">Read Note</button>
+            </div>
+          </article>
+
+          <article class="wn-post-card">
+            <div class="wn-post-meta">Growth &amp; QA · 4 min read</div>
+            <h3>Deduplication &amp; Verification Before Outreach</h3>
+            <p class="wn-post-excerpt">How normalization, CRM hygiene, and pre-dispatch QA protect sender reputation and conversion quality.</p>
+            <div class="wn-post-footer">
+              <span>Ahemad Rja</span>
+              <button type="button" class="btn btn-ghost" data-open-post="lead-qa">Read Note</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -296,6 +326,13 @@
       });
     }
 
+    document.querySelectorAll("[data-open-post]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const post = posts.find((p) => p.id === btn.dataset.openPost);
+        if (post) openReader(post);
+      });
+    });
+
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCategory = btn.dataset.category || "all";
@@ -311,7 +348,6 @@
         if (e.target === backdrop) backdrop.classList.remove("is-open");
       });
     }
-    renderPosts();
 
     const phoneStatus = document.getElementById("phone-copy-status");
     document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
