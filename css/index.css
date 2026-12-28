@@ -17,16 +17,19 @@
   align-items: center;
   gap: 10px;
   white-space: nowrap;
+  overflow: visible;
 }
 
 .wn-index .site-header .brand img {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   object-fit: contain;
   background: #ffffff;
-  padding: 2px;
+  padding: 3px;
   border-radius: 10px;
+  border: 1px solid rgba(14, 107, 99, 0.18);
+  overflow: visible;
 }
 
 .wn-index .site-header nav {
@@ -140,7 +143,7 @@
 }
 
 .wn-3d-assembly {
-  position: absolute;
+  position: relative;
   width: 260px;
   height: 260px;
   transform-style: preserve-3d;
@@ -165,7 +168,8 @@
   transform: rotateY(68deg) rotateX(22deg);
 }
 
-.wn-3d-core-static {
+.wn-3d-core-static,
+.wn-index .wn-3d-stage .wn-core-cube {
   position: relative;
   z-index: 3;
   width: 124px;
@@ -180,17 +184,23 @@
   justify-content: center;
   text-align: center;
   padding: 12px;
+  transform: none !important;
+  animation: none !important;
 }
 
-.wn-3d-core-static strong {
+.wn-3d-core-static strong,
+.wn-index .wn-3d-stage .wn-core-cube strong {
   font-size: 0.92rem;
   letter-spacing: 0.06em;
   color: #ffffff;
+  transform: none !important;
 }
 
-.wn-3d-core-static span {
+.wn-3d-core-static span,
+.wn-index .wn-3d-stage .wn-core-cube span {
   font-size: 0.72rem;
   color: var(--accent-mint);
+  transform: none !important;
 }
 
 .wn-node-chip {
