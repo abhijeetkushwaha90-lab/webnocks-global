@@ -214,6 +214,7 @@
     </form>
   </div>
 
+  <script src="js/wn-webhook.js?v=202612290340"></script>
   <script>
     const specs = {
       static: "Core global CSS stays untouched; per-page stylesheets lock single-row headers, crisp contrast, and zero stray canvas rings.",
@@ -235,15 +236,30 @@
     const outputEl = document.getElementById("web-output");
     const statusEl = document.getElementById("web-status");
 
+    function getWebDesk() {
+      return ndaCheck?.checked ? "hr@webnocks.work" : "hello@webnocks.work";
+    }
+
     function buildWebBrief() {
       const pages = Math.max(1, Number(pagesInput?.value || 6));
-      const desk = ndaCheck?.checked ? "hr@webnocks.work" : "hello@webnocks.work";
+      const desk = getWebDesk();
       return [
         `Desk: ${desk}`,
         `Scope: ${tierSelect?.value || "-"}`,
         `Pages: ${pages} | GEO Audit: ${geoCheck?.checked ? "Yes" : "No"} | NDA: ${ndaCheck?.checked ? "Yes" : "No"}`
       ].join("\n");
     }
+
+    function logWebBrief(channel, text) {
+      if (window.wnLogEvent) {
+        window.wnLogEvent({
+          eventType: "web_engineering_brief",
+          desk: getWebDesk(),
+          summary: `[${channel}] ${text.replace(/\n/g, " | ")}`
+        });
+      }
+    }
+
     function syncWeb() {
       if (outputEl) outputEl.textContent = buildWebBrief();
     }
@@ -255,18 +271,25 @@
 
     document.getElementById("web-email")?.addEventListener("click", () => {
       const text = buildWebBrief();
-      const desk = text.includes("hr@webnocks.work") ? "hr@webnocks.work" : "hello@webnocks.work";
-      if (statusEl) statusEl.textContent = `Opening mail draft to ${desk}...`;
+      const desk = getWebDesk();
+      logWebBrief("email", text);
+      if (statusEl) statusEl.textContent = `Opening mail draft to ${desk} & logging...`;
       window.location.href = `mailto:${desk}?subject=${encodeURIComponent("Web Engineering Brief — Webnocks")}&body=${encodeURIComponent(text)}`;
     });
+
     document.getElementById("web-wa")?.addEventListener("click", () => {
-      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(buildWebBrief())}`, "_blank", "noopener");
-      if (statusEl) statusEl.textContent = "Opened WhatsApp brief for +91 92364 98440.";
+      const text = buildWebBrief();
+      logWebBrief("whatsapp", text);
+      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      if (statusEl) statusEl.textContent = "Opened WhatsApp brief & logged.";
     });
+
     document.getElementById("web-copy")?.addEventListener("click", async () => {
+      const text = buildWebBrief();
+      logWebBrief("copy", text);
       try {
-        await navigator.clipboard.writeText(buildWebBrief());
-        if (statusEl) statusEl.textContent = "Copied engineering brief.";
+        await navigator.clipboard.writeText(text);
+        if (statusEl) statusEl.textContent = "Copied engineering brief & logged.";
       } catch {
         if (statusEl) statusEl.textContent = "Copy manually from the box.";
       }
