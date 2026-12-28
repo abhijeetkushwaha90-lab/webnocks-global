@@ -1,129 +1,319 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>एआई ऑटोमेशन (AI Automation) | Webnocks Global Technologies</title>
-  <meta name="description" content="Webnocks Global Technologies एआई ऑटोमेशन सेवाएं—वर्कफ़्लो ऑटोमेशन, लीड कैप्चर, सीआरएम सिंक और चैटबॉट एकीकरण।" />
+  <title>AI Automation | Webnocks Global Technologies</title>
+  <meta name="description" content="Workflow automation, AIO chatbots, Google Apps Script pipelines, CRM sync, deduplication, and human-in-the-loop QA by Webnocks Global Technologies." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=202612290100" />
+  <link rel="stylesheet" href="css/ai-automation.css?v=202612290320" />
 </head>
-<body>
-  <!-- हेडर और नेविगेशन (Header & Navigation) -->
+<body class="wn-automation">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="index.html" class="brand">
-        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="36" height="36" />
+        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="40" height="40" />
         <span>Webnocks Global Technologies</span>
       </a>
-      <nav aria-label="मुख्य नेविगेशन">
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="about.html">हमारे बारे में (About)</a></li>
-          <li><a href="services.html">सेवाएं (Services)</a></li>
-          <li><a href="portfolio.html">पोर्टफोलियो (Portfolio)</a></li>
-          <li><a href="pricing.html">मूल्य (Pricing)</a></li>
-          <li><a href="blog.html">ब्लॉग (Blog)</a></li>
-          <li><a href="contact.html">संपर्क (Contact)</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <a href="https://calendar.app.google/PzGkBpm6eQZBoR9k7" target="_blank" rel="noopener" class="btn btn-primary">
-        निःशुल्क परामर्श बुक करें
+      <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+        Book Free Consultation
       </a>
     </div>
   </header>
 
-  <!-- हीरो सेक्शन (Hero Section) -->
-  <section class="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="container hero-content">
-      <p>Build · Grow · Innovate</p>
-      <h1>एआई ऑटोमेशन (AI Automation)</h1>
-      <p>
-        दोहराए जाने वाले कार्यों को स्वचालित करें, लीड डेटा को व्यवस्थित रखें और ग्राहक प्रतिक्रिया समय घटाएं।
-      </p>
-      <div class="hero-actions">
-        <a href="https://calendar.app.google/PzGkBpm6eQZBoR9k7" target="_blank" rel="noopener" class="btn btn-primary">
-          Book a Free Consultation
-        </a>
-        <a href="pricing.html" class="btn btn-outline">मूल्य देखें (Pricing)</a>
-      </div>
-    </div>
-  </section>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Build · Grow · Innovate · Automation Track</span>
+          <h1>AI Automation &amp; Pipeline Ops</h1>
+          <p>
+            Automate repetitive operations, route inbound leads, sync sheets &amp; CRMs, and keep human-in-the-loop QA under
+            <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director).
+          </p>
+          <div class="actions">
+            <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+              Book Free Consultation
+            </a>
+            <a href="#automation-builder" class="btn btn-secondary">Configure Pipeline</a>
+          </div>
+        </div>
 
-  <!-- मुख्य विशेषताएं (Features) -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>ऑटोमेशन समाधान (Automation Capabilities)</h2>
-        <p>सुरक्षित एपीआई (API) प्रवाह और मानव-समीक्षा (Human-in-the-Loop) नियंत्रण के साथ।</p>
+        <div class="sim-console" aria-label="Interactive workflow simulator">
+          <strong>Live Workflow Simulator</strong>
+          <div class="sim-tabs" role="tablist">
+            <button type="button" class="sim-tab is-active" data-flow="lead">Lead Capture &amp; Route</button>
+            <button type="button" class="sim-tab" data-flow="nocky">Nocky AIO Intake</button>
+            <button type="button" class="sim-tab" data-flow="sheets">Apps Script Sheet QA</button>
+            <button type="button" class="sim-tab" data-flow="digest">Weekly Ops Digest</button>
+          </div>
+          <div class="sim-trace" id="sim-trace">
+            Trigger: Form / Webhook -> Deduplicate &amp; Validate -> Route to sales@webnocks.work / CRM -> Human QA Sign-Off.
+          </div>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <h3>लीड कैप्चर और रूटिंग</h3>
-          <p>फ़ॉर्म और चैटबॉट से प्राप्त लीड्स को शीट्स, ईमेल या सीआरएम (CRM) में स्वचालित रूप से भेजना।</p>
-        </article>
-        <article class="card">
-          <h3>कस्टम चैटबॉट सहायक (Nocky)</h3>
-          <p>सामान्य प्रश्नों के त्वरित उत्तर, सेवा मार्गदर्शन और कैलेंडर बुकिंग लिंक एकीकरण।</p>
-        </article>
-        <article class="card">
-          <h3>डेटा क्लीनिंग और रिपोर्टिंग</h3>
-          <p>डुप्लिकेट रिकॉर्ड हटाना, फ़ॉर्मेट मानकीकरण और साप्ताहिक सारांश तैयार करना।</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- फुटर (Footer) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core Automation Capabilities</h2>
+          <p>Verified webhook flows, Google Apps Script triggers, and governed handoffs.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Lead Capture &amp; Routing</h3>
+            <p>Automatically validate, tag, and route form or chatbot leads into sheets, email desks, or CRM queues.</p>
+          </article>
+          <article class="card">
+            <h3>Nocky AIO Assistant</h3>
+            <p>Instant scope guidance, FAQ resolution, and calendar/desk handoffs without losing context.</p>
+          </article>
+          <article class="card">
+            <h3>Sheet Cleaning &amp; Dashboards</h3>
+            <p>Deduplicate records, normalize formatting, and publish automated KPI views with audit trails.</p>
+          </article>
+        </div>
+
+        <div class="calc-panel" id="automation-builder">
+          <div>
+            <h2>Time-Saved &amp; Routing Estimator</h2>
+            <div class="calc-controls">
+              <div class="field">
+                <label for="auto-hours">Weekly Manual Hours</label>
+                <input type="number" id="auto-hours" min="1" max="200" value="15" />
+              </div>
+              <div class="field">
+                <label for="auto-track">Primary Stack</label>
+                <select id="auto-track">
+                  <option value="AIO Chatbot + Webhook">AIO Chatbot + Webhook</option>
+                  <option value="Google Apps Script + Sheet Dashboard">Google Apps Script + Sheet Dashboard</option>
+                  <option value="CRM & Lead QA Pipeline">CRM &amp; Lead QA Pipeline</option>
+                  <option value="Multi-Tool AI Agent Flow">Multi-Tool AI Agent Flow</option>
+                </select>
+              </div>
+              <div class="check-line">
+                <label><input type="checkbox" id="auto-hitl" checked /> Human-in-the-Loop QA</label>
+                <label><input type="checkbox" id="auto-nda" /> NDA / Partner Pod</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-box">
+            <strong>Automation Brief</strong>
+            <pre class="brief-pre" id="auto-brief"></pre>
+            <p class="form-status" id="auto-status" aria-live="polite"></p>
+            <div class="brief-actions">
+              <button type="button" class="btn btn-primary" id="auto-email">Email Desk</button>
+              <button type="button" class="btn btn-secondary" id="auto-wa">WhatsApp Brief</button>
+              <button type="button" class="btn btn-ghost" id="auto-copy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Webnocks Global Technologies</h4>
-          <p>Build · Grow · Innovate</p>
-          <p>कार्यप्रणाली: हाइब्रिड (Hybrid)</p>
-        </div>
-        <div>
-          <h4>संपर्क (Connect)</h4>
-          <ul>
-            <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
-            <li><a href="mailto:sales@webnocks.work">sales@webnocks.work</a></li>
-            <li><a href="mailto:support@webnocks.work">support@webnocks.work</a></li>
-            <li><a href="mailto:hr@webnocks.work">hr@webnocks.work</a></li>
-            <li>WhatsApp: +91 92364 98440</li>
-            <li>फ़ोन: +91 70682 52052</li>
-          </ul>
-        </div>
-        <div>
-          <h4>सोशल मीडिया (Social)</h4>
-          <ul>
-            <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="services.html">सभी सेवाएं (Services)</a></li>
-            <li><a href="contact.html">संपर्क करें (Contact)</a></li>
-          </ul>
-        </div>
+    <div class="container footer-cta-bar">
+      <div>
+        <span class="footer-kicker">Webnocks Global Technologies</span>
+        <h3>Ready to automate lead intake, sheet QA, or AI workflows?</h3>
       </div>
-      <div class="footer-bottom">
-        © 2026 Webnocks Global Technologies. सर्वाधिकार सुरक्षित।
+      <div class="footer-cta-actions">
+        <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">Book Free Consultation</a>
+        <a href="about.html#mail-routing" class="btn btn-secondary">Direct Mail Desk</a>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div>
+        <h4>Webnocks Global Technologies</h4>
+        <p class="footer-tagline">Build · Grow · Innovate</p>
+        <p class="footer-copy">Hybrid studio uniting development, SEO &amp; GEO, automation, data governance, and verified lead QA.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Desks</h4>
+        <ul>
+          <li><a href="about.html#mail-routing">hello@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">sales@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">hr@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">admin@webnocks.work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
+          <li>
+            <strong>+91 92364 98440</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="https://wa.me/919236498440" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="wn-chip-link" href="tel:+919236498440">Call</a>
+              <a class="wn-chip-link" href="sms:+919236498440">SMS</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 92364 98440">Copy</button>
+            </div>
+          </li>
+          <li>
+            <strong>+91 70682 52052</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="tel:+917068252052">Call</a>
+              <a class="wn-chip-link" href="sms:+917068252052">SMS</a>
+              <a class="wn-chip-link" href="https://wa.me/917068252052" target="_blank" rel="noopener">WhatsApp</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 70682 52052">Copy</button>
+            </div>
+          </li>
+          <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram · @webnocks.work</a></li>
+          <li><a href="https://www.linkedin.com/in/webnocks-work-a547a1453/" target="_blank" rel="noopener">LinkedIn · Webnocks Work</a></li>
+        </ul>
+        <p class="wn-device-note" id="phone-copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom-bar">
+      <span>© 2026 Webnocks Global Technologies. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="contact.html">Contact</a>
+        <span>·</span>
+        <a href="about.html">Leadership</a>
+        <span>·</span>
+        <a href="services.html">Services</a>
       </div>
     </div>
   </footer>
 
-  <!-- नॉकी चैटबॉट विजेट (Nocky Chatbot Widget) -->
-  <button type="button" class="chatbot-toggle" id="chatbot-toggle">Nocky से बात करें</button>
+  <button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">Chat with Nocky</button>
   <div class="chatbot-panel" id="chatbot-panel" aria-live="polite">
     <div class="chatbot-messages" id="chatbot-messages">
-      <div>नमस्ते! मैं नॉकी (Nocky) हूँ। वेबसाइट, एसईओ या एआई ऑटोमेशन के बारे में पूछें।</div>
+      <div class="chatbot-msg">Hi! I am Nocky. Ask about workflow automation, Apps Script, or desk routing.</div>
     </div>
     <form class="chatbot-form" id="chatbot-form">
-      <input type="text" id="chatbot-input" placeholder="अपना सवाल लिखें..." required />
-      <button type="submit" class="btn btn-primary">भेजें</button>
+      <input type="text" id="chatbot-input" placeholder="Type your question..." required />
+      <button type="submit" class="btn btn-primary">Send</button>
     </form>
   </div>
 
-  <script src="js/three-d.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/chatbot.js"></script>
-  <script src="js/forms.js"></script>
+  <script>
+    const flows = {
+      lead: "Trigger: Form / Webhook -> Deduplicate & Validate -> Route to sales@webnocks.work / CRM -> Human QA Sign-Off.",
+      nocky: "Trigger: Chat Intent -> Scope Tagging -> Calendar or Desk Handoff -> Transcript Log.",
+      sheets: "Trigger: Time/Edit Apps Script -> Schema & Duplicate Check -> KPI Dashboard Refresh -> Alert Email.",
+      digest: "Trigger: Weekly Schedule -> Aggregate Pipeline & QA Metrics -> Executive Summary to admin@webnocks.work."
+    };
+    const simTrace = document.getElementById("sim-trace");
+    document.querySelectorAll(".sim-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sim-tab").forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (simTrace && flows[btn.dataset.flow || ""]) simTrace.textContent = flows[btn.dataset.flow];
+      });
+    });
+
+    const hoursInput = document.getElementById("auto-hours");
+    const trackSelect = document.getElementById("auto-track");
+    const hitlCheck = document.getElementById("auto-hitl");
+    const ndaCheck = document.getElementById("auto-nda");
+    const briefEl = document.getElementById("auto-brief");
+    const statusEl = document.getElementById("auto-status");
+
+    function buildAutoBrief() {
+      const hrs = Math.max(1, Number(hoursInput?.value || 15));
+      const estSaved = Math.round(hrs * 0.65);
+      const desk = ndaCheck?.checked ? "hr@webnocks.work" : "hello@webnocks.work";
+      return [
+        `Desk: ${desk}`,
+        `Stack: ${trackSelect?.value || "-"}`,
+        `Manual Hours/Wk: ${hrs} | Est. Automated/Wk: ~${estSaved}h`,
+        `HITL QA: ${hitlCheck?.checked ? "Enabled" : "Standard"} | NDA: ${ndaCheck?.checked ? "Yes" : "No"}`
+      ].join("\n");
+    }
+    function syncAuto() {
+      if (briefEl) briefEl.textContent = buildAutoBrief();
+    }
+    [hoursInput, trackSelect, hitlCheck, ndaCheck].forEach((el) => el?.addEventListener("input", syncAuto));
+    [hoursInput, trackSelect, hitlCheck, ndaCheck].forEach((el) => el?.addEventListener("change", syncAuto));
+    syncAuto();
+
+    document.getElementById("auto-email")?.addEventListener("click", () => {
+      const text = buildAutoBrief();
+      const desk = text.includes("hr@webnocks.work") ? "hr@webnocks.work" : "hello@webnocks.work";
+      if (statusEl) statusEl.textContent = `Opening mail draft to ${desk}...`;
+      window.location.href = `mailto:${desk}?subject=${encodeURIComponent("AI Automation Brief — Webnocks")}&body=${encodeURIComponent(text)}`;
+    });
+    document.getElementById("auto-wa")?.addEventListener("click", () => {
+      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(buildAutoBrief())}`, "_blank", "noopener");
+      if (statusEl) statusEl.textContent = "Opened WhatsApp brief for +91 92364 98440.";
+    });
+    document.getElementById("auto-copy")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildAutoBrief());
+        if (statusEl) statusEl.textContent = "Copied automation brief.";
+      } catch {
+        if (statusEl) statusEl.textContent = "Copy manually from the box.";
+      }
+    });
+
+    const phoneStatus = document.getElementById("phone-copy-status");
+    document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.copyPhone || "";
+        try {
+          await navigator.clipboard.writeText(num);
+          if (phoneStatus) phoneStatus.textContent = `Copied ${num}.`;
+        } catch {
+          if (phoneStatus) phoneStatus.textContent = `Copy ${num} manually.`;
+        }
+      });
+    });
+
+    const toggle = document.getElementById("chatbot-toggle");
+    const panel = document.getElementById("chatbot-panel");
+    const form = document.getElementById("chatbot-form");
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    function addMsg(who, text) {
+      if (!messages) return;
+      const div = document.createElement("div");
+      div.className = "chatbot-msg";
+      const b = document.createElement("strong");
+      b.textContent = `${who}: `;
+      div.append(b, document.createTextNode(text));
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+    if (toggle && panel && form && input && messages) {
+      toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(panel.classList.toggle("open"))));
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        addMsg("You", q);
+        addMsg("Nocky", "Use the estimator above or email hello@webnocks.work.");
+        input.value = "";
+      });
+    }
+  </script>
 </body>
 </html>
