@@ -216,6 +216,7 @@
     </form>
   </div>
 
+  <script src="js/wn-webhook.js?v=202612290340"></script>
   <script>
     const flows = {
       lead: "Trigger: Form / Webhook -> Deduplicate & Validate -> Route to sales@webnocks.work / CRM -> Human QA Sign-Off.",
@@ -238,10 +239,14 @@
     const briefEl = document.getElementById("auto-brief");
     const statusEl = document.getElementById("auto-status");
 
+    function getAutoDesk() {
+      return ndaCheck?.checked ? "hr@webnocks.work" : "hello@webnocks.work";
+    }
+
     function buildAutoBrief() {
       const hrs = Math.max(1, Number(hoursInput?.value || 15));
       const estSaved = Math.round(hrs * 0.65);
-      const desk = ndaCheck?.checked ? "hr@webnocks.work" : "hello@webnocks.work";
+      const desk = getAutoDesk();
       return [
         `Desk: ${desk}`,
         `Stack: ${trackSelect?.value || "-"}`,
@@ -249,27 +254,47 @@
         `HITL QA: ${hitlCheck?.checked ? "Enabled" : "Standard"} | NDA: ${ndaCheck?.checked ? "Yes" : "No"}`
       ].join("\n");
     }
+
+    function logAutoBrief(channel, text) {
+      if (window.wnLogEvent) {
+        window.wnLogEvent({
+          eventType: "ai_automation_brief",
+          desk: getAutoDesk(),
+          summary: `[${channel}] ${text.replace(/\n/g, " | ")}`
+        });
+      }
+    }
+
     function syncAuto() {
       if (briefEl) briefEl.textContent = buildAutoBrief();
     }
-    [hoursInput, trackSelect, hitlCheck, ndaCheck].forEach((el) => el?.addEventListener("input", syncAuto));
-    [hoursInput, trackSelect, hitlCheck, ndaCheck].forEach((el) => el?.addEventListener("change", syncAuto));
+    [hoursInput, trackSelect, hitlCheck, ndaCheck].forEach((el) => {
+      el?.addEventListener("input", syncAuto);
+      el?.addEventListener("change", syncAuto);
+    });
     syncAuto();
 
     document.getElementById("auto-email")?.addEventListener("click", () => {
       const text = buildAutoBrief();
-      const desk = text.includes("hr@webnocks.work") ? "hr@webnocks.work" : "hello@webnocks.work";
-      if (statusEl) statusEl.textContent = `Opening mail draft to ${desk}...`;
+      const desk = getAutoDesk();
+      logAutoBrief("email", text);
+      if (statusEl) statusEl.textContent = `Opening mail draft to ${desk} & logging...`;
       window.location.href = `mailto:${desk}?subject=${encodeURIComponent("AI Automation Brief — Webnocks")}&body=${encodeURIComponent(text)}`;
     });
+
     document.getElementById("auto-wa")?.addEventListener("click", () => {
-      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(buildAutoBrief())}`, "_blank", "noopener");
-      if (statusEl) statusEl.textContent = "Opened WhatsApp brief for +91 92364 98440.";
+      const text = buildAutoBrief();
+      logAutoBrief("whatsapp", text);
+      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      if (statusEl) statusEl.textContent = "Opened WhatsApp brief & logged.";
     });
+
     document.getElementById("auto-copy")?.addEventListener("click", async () => {
+      const text = buildAutoBrief();
+      logAutoBrief("copy", text);
       try {
-        await navigator.clipboard.writeText(buildAutoBrief());
-        if (statusEl) statusEl.textContent = "Copied automation brief.";
+        await navigator.clipboard.writeText(text);
+        if (statusEl) statusEl.textContent = "Copied automation brief & logged.";
       } catch {
         if (statusEl) statusEl.textContent = "Copy manually from the box.";
       }
