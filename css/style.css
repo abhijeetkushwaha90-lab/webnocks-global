@@ -268,18 +268,23 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  align-items: start;
 }
 
 .tree-node {
   background: #ffffff;
   border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
   border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-sm);
+  height: auto;
+  overflow: visible;
 }
 
 .tree-node.teal,
-.tree-node.slate {
+.tree-node.slate,
+.tree-node.amber {
   border-top: 4px solid var(--brand);
   background: #f8fafc;
 }
