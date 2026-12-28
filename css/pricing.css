@@ -1,0 +1,338 @@
+/* Pricing Page Only — Single-Row Header, Custom Estimator, Matrix & Quote Builder */
+.wn-pricing .site-header {
+  border-bottom: 1px solid rgba(14, 107, 99, 0.16);
+  box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
+}
+
+.wn-pricing .site-header .nav-wrap {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.wn-pricing .site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.wn-pricing .site-header .brand img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.wn-pricing .site-header nav {
+  justify-self: center;
+}
+
+.wn-pricing .site-header .nav-links {
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.wn-pricing .site-header .nav-links a {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.wn-pricing .site-header .btn-primary {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Suppress any legacy stray orbit rings or canvas on Pricing */
+.wn-pricing canvas,
+.wn-pricing .wn-3d-stage,
+.wn-pricing .wn-3d-assembly,
+.wn-pricing .wn-ring {
+  display: none !important;
+}
+
+.wn-pricing .hero {
+  padding: 56px 0 60px;
+  background:
+    radial-gradient(circle at 86% 20%, rgba(217, 180, 90, 0.22), transparent 42%),
+    linear-gradient(135deg, #041d1b 0%, #0b4f49 58%, #062825 100%);
+}
+
+.wn-pricing .hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.wn-pricing .hero .btn-secondary {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.wn-pricing .hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: rgba(5, 28, 25, 0.78);
+  border: 1px solid rgba(140, 231, 220, 0.3);
+  border-radius: 22px;
+  padding: 20px;
+  color: #ffffff;
+}
+
+.wn-pricing .hero-kpi {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(140, 231, 220, 0.2);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.wn-pricing .hero-kpi strong {
+  display: block;
+  font-size: 1.02rem;
+  color: #ffffff;
+}
+
+.wn-pricing .hero-kpi span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #c9fbf4;
+}
+
+.wn-pricing .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.wn-pricing .chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wn-pricing .chip-btn {
+  border: 1px solid rgba(14, 107, 99, 0.28);
+  background: #ffffff;
+  color: var(--teal-deep);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wn-pricing .chip-btn.is-active,
+.wn-pricing .chip-btn:hover {
+  background: linear-gradient(135deg, #072623 0%, #0e6b63 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.wn-pricing .price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wn-pricing .price-card {
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--elev-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 4px solid var(--teal-core);
+}
+
+.wn-pricing .price-card--featured {
+  border-top-color: #d9b45a;
+  box-shadow: 0 18px 36px rgba(7, 38, 35, 0.14);
+}
+
+.wn-pricing .price-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ink-primary);
+}
+
+.wn-pricing .price-tag {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--teal-deep);
+}
+
+.wn-pricing .price-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.wn-pricing .price-foot {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Interactive Scope & Quote Builder */
+.wn-pricing .builder-panel {
+  margin-top: 32px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--elev-card);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+
+.wn-pricing .builder-panel h2 {
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+}
+
+.wn-pricing .builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.wn-pricing .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wn-pricing .field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.wn-pricing .field select {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(14, 107, 99, 0.28);
+  font-family: inherit;
+  color: var(--ink-primary);
+  background: #ffffff;
+}
+
+.wn-pricing .addon-list {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #f3fbf9;
+  border: 1px solid rgba(14, 107, 99, 0.16);
+}
+
+.wn-pricing .addon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+}
+
+.wn-pricing .quote-box {
+  background: #072623;
+  color: #e6faf7;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wn-pricing .quote-summary {
+  white-space: pre-wrap;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.wn-pricing .quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* Comparison Matrix Table */
+.wn-pricing .matrix-wrap {
+  margin-top: 32px;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-card);
+}
+
+.wn-pricing .matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.wn-pricing .matrix-table th,
+.wn-pricing .matrix-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(14, 107, 99, 0.12);
+}
+
+.wn-pricing .matrix-table th {
+  background: #f2fbf9;
+  color: var(--teal-deep);
+  font-weight: 800;
+}
+
+@media (max-width: 1024px) {
+  .wn-pricing .site-header .nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .wn-pricing .site-header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .wn-pricing .site-header .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .wn-pricing .hero-grid,
+  .wn-pricing .price-grid,
+  .wn-pricing .builder-panel,
+  .wn-pricing .builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
