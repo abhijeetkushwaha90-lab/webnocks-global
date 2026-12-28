@@ -1,12 +1,27 @@
-/* Webnocks Global Technologies — Logo edge padding fix */
-header img[src*="logo.png"],
+/* Webnocks Global Technologies — Final Logo Edge Fix */
+header img[src*="logo"],
+nav img[src*="logo"],
 .brand-logo img,
 .logo img,
 .site-logo img,
-a[href*="index.html"] img {
-  padding: 5px;
-  box-sizing: border-box;
-  object-fit: contain;
-  border-radius: 6px;
-  background: transparent;
+.navbar-brand img,
+a[href*="index.html"] img,
+a[href="/"] img {
+  display: inline-block;
+  padding: 6px !important;
+  margin: 2px 0 !important;
+  box-sizing: border-box !important;
+  max-height: 44px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+header,
+nav,
+.navbar,
+.site-header {
+  overflow: visible !important;
 }
