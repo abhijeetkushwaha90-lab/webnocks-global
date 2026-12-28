@@ -316,6 +316,7 @@
     </form>
   </div>
 
+  <script src="js/wn-webhook.js?v=202612290340"></script>
   <script>
     const phoneStatus = document.getElementById("phone-copy-status");
     document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
@@ -349,9 +350,14 @@
       refreshQuote();
     }
 
+    function getQuoteDesk() {
+      const addons = Array.from(document.querySelectorAll(".q-addon:checked")).map((c) => c.value);
+      return addons.includes("White-Label NDA") ? "hr@webnocks.work" : "sales@webnocks.work";
+    }
+
     function buildQuoteText() {
       const addons = Array.from(document.querySelectorAll(".q-addon:checked")).map((c) => c.value);
-      const desk = addons.includes("White-Label NDA") ? "hr@webnocks.work" : "sales@webnocks.work";
+      const desk = getQuoteDesk();
       return [
         `Desk: ${desk}`,
         `Mode: ${activeMode.toUpperCase()} | Currency: ${activeCurr.toUpperCase()}`,
@@ -359,6 +365,16 @@
         `Tier: ${qTier?.value || "-"}`,
         `Add-Ons: ${addons.length ? addons.join(", ") : "None"}`
       ].join("\n");
+    }
+
+    function logPricingQuote(channel, text) {
+      if (window.wnLogEvent) {
+        window.wnLogEvent({
+          eventType: "pricing_quote",
+          desk: getQuoteDesk(),
+          summary: `[${channel}] ${text.replace(/\n/g, " | ")}`
+        });
+      }
     }
 
     function refreshQuote() {
@@ -395,20 +411,25 @@
 
     document.getElementById("q-email")?.addEventListener("click", () => {
       const text = buildQuoteText();
-      const desk = text.includes("hr@webnocks.work") ? "hr@webnocks.work" : "sales@webnocks.work";
-      if (qStatus) qStatus.textContent = `Opening mail draft to ${desk}...`;
+      const desk = getQuoteDesk();
+      logPricingQuote("email", text);
+      if (qStatus) qStatus.textContent = `Opening mail draft to ${desk} & logging...`;
       window.location.href = `mailto:${desk}?subject=${encodeURIComponent("Quote Estimate — Webnocks")}&body=${encodeURIComponent(text)}`;
     });
 
     document.getElementById("q-wa")?.addEventListener("click", () => {
-      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(buildQuoteText())}`, "_blank", "noopener");
-      if (qStatus) qStatus.textContent = "Opened WhatsApp quote for +91 92364 98440.";
+      const text = buildQuoteText();
+      logPricingQuote("whatsapp", text);
+      window.open(`https://wa.me/919236498440?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      if (qStatus) qStatus.textContent = "Opened WhatsApp quote & logged.";
     });
 
     document.getElementById("q-copy")?.addEventListener("click", async () => {
+      const text = buildQuoteText();
+      logPricingQuote("copy", text);
       try {
-        await navigator.clipboard.writeText(buildQuoteText());
-        if (qStatus) qStatus.textContent = "Quote brief copied.";
+        await navigator.clipboard.writeText(text);
+        if (qStatus) qStatus.textContent = "Quote brief copied & logged.";
       } catch {
         if (qStatus) qStatus.textContent = "Copy manually from the box.";
       }
