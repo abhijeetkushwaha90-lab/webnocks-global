@@ -3,125 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>पृष्ठ नहीं मिला (404) | Webnocks Global Technologies</title>
-  <meta name="description" content="यह पृष्ठ उपलब्ध नहीं है। Webnocks Global Technologies के मुख्य पृष्ठों या सेवाओं पर जाएं।" />
+  <title>404 Page Not Found | Webnocks Global Technologies</title>
+  <meta name="description" content="Requested page was not found. Recover navigation, report broken links, or reach Webnocks Global Technologies desks." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=202612290100" />
+  <link rel="stylesheet" href="css/404.css?v=202612290310" />
 </head>
-<body>
-  <!-- हेडर और नेविगेशन (Header & Navigation) -->
+<body class="wn-404">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="index.html" class="brand">
-        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="36" height="36" />
+        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="40" height="40" />
         <span>Webnocks Global Technologies</span>
       </a>
-      <nav aria-label="मुख्य नेविगेशन">
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="about.html">हमारे बारे में (About)</a></li>
-          <li><a href="services.html">सेवाएं (Services)</a></li>
-          <li><a href="portfolio.html">पोर्टफोलियो (Portfolio)</a></li>
-          <li><a href="pricing.html">मूल्य (Pricing)</a></li>
-          <li><a href="blog.html">ब्लॉग (Blog)</a></li>
-          <li><a href="contact.html">संपर्क (Contact)</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <a href="https://calendar.app.google/PzGkBpm6eQZBoR9k7" target="_blank" rel="noopener" class="btn btn-primary">
-        निःशुल्क परामर्श बुक करें
+      <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+        Book Free Consultation
       </a>
     </div>
   </header>
 
-  <!-- हीरो सेक्शन (Hero Section) -->
-  <section class="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="container hero-content">
-      <p>त्रुटि 404 (Error 404)</p>
-      <h1>यह पृष्ठ उपलब्ध नहीं है (Page Not Found)</h1>
-      <p>
-        संभव है कि यह लिंक बदल गया हो या हटा दिया गया हो। नीचे दिए गए विकल्पों से सही पृष्ठ पर जाएं।
-      </p>
-      <div class="hero-actions">
-        <a href="index.html" class="btn btn-primary">होम पेज पर जाएं (Home)</a>
-        <a href="blog.html" class="btn btn-outline">ब्लॉग देखें (Blog)</a>
-      </div>
-    </div>
-  </section>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Error 404 · Route Recovery</span>
+          <h1>Page Not Found</h1>
+          <p>
+            This URL may have moved or been retired under <strong>Webnocks Global Technologies</strong>.
+            Use the recovery console to jump back, report the broken path, or book a call.
+          </p>
+          <div class="actions">
+            <a href="index.html" class="btn btn-primary">Go to Home</a>
+            <a href="contact.html#project-form" class="btn btn-secondary">Contact Desk</a>
+          </div>
+        </div>
 
-  <!-- उपयोगी लिंक (Helpful Links) -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>त्वरित नेविगेशन (Quick Navigation)</h2>
-        <p>मुख्य अनुभागों तक सीधे पहुंचें।</p>
+        <div class="recovery-console" aria-label="Broken URL recovery console">
+          <strong>Detected Broken Path</strong>
+          <code class="recovery-code" id="broken-path-display">/unknown-route</code>
+          <p class="form-status" id="redirect-status" aria-live="polite">Auto-redirect to Home in 10s.</p>
+          <div class="recovery-actions">
+            <button type="button" class="btn btn-secondary" id="pause-redirect-btn">Pause Redirect</button>
+            <button type="button" class="btn btn-ghost" id="copy-report-btn">Copy Broken Link Report</button>
+            <a href="mailto:hello@webnocks.work?subject=Broken%20Link%20Report" class="btn btn-primary">Report via Email</a>
+          </div>
+        </div>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <h3>सेवाएं (Services)</h3>
-          <p><a href="services.html">वेब डेवलपमेंट, एसईओ और एआई ऑटोमेशन →</a></p>
-        </article>
-        <article class="card">
-          <h3>मूल्य (Pricing)</h3>
-          <p><a href="pricing.html">शुरुआती पैकेज और कोटेशन →</a></p>
-        </article>
-        <article class="card">
-          <h3>संपर्क करें (Contact)</h3>
-          <p><a href="contact.html">hello@webnocks.work या WhatsApp +91 92364 98440 →</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- फुटर (Footer) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quick Page Finder</h2>
+          <p>Search across services, automation, SEO &amp; GEO, pricing, demos, and desks.</p>
+        </div>
+
+        <div class="finder-bar">
+          <input type="search" id="page-finder" class="finder-input" placeholder="Type keywords: chatbot, apps script, sheets, leads, seo, pricing..." />
+        </div>
+
+        <div class="route-grid" id="route-grid">
+          <article class="route-card" data-keywords="services seo geo chatbot automation apps script sheets leads video podcast graphics partner">
+            <span class="pill">Catalog</span>
+            <h3>Services &amp; 10 Tracks</h3>
+            <p>AIO chatbots, AI tools, Google Apps Script, sheet dashboards, verified leads, SEO &amp; GEO, web, media, and fulfillment.</p>
+            <a href="services.html">Open Services →</a>
+          </article>
+
+          <article class="route-card" data-keywords="portfolio demos case studies nocky storefront geo">
+            <span class="pill">Showcase</span>
+            <h3>Portfolio &amp; Demos</h3>
+            <p>Filterable matrix of approved demos, architecture slots, and QA-ready case records.</p>
+            <a href="portfolio.html">Open Portfolio →</a>
+          </article>
+
+          <article class="route-card" data-keywords="pricing packages quote estimator retainer partner usd inr">
+            <span class="pill">Estimator</span>
+            <h3>Pricing &amp; Quote Builder</h3>
+            <p>Sprint, retainer, and white-label tiers with INR/USD toggle and add-on builder.</p>
+            <a href="pricing.html">Open Pricing →</a>
+          </article>
+
+          <article class="route-card" data-keywords="blog guides insights geo seo automation">
+            <span class="pill">Editorial</span>
+            <h3>Blog &amp; Notes</h3>
+            <p>Technical guides on search visibility, automation pipelines, and data QA.</p>
+            <a href="blog.html">Open Blog →</a>
+          </article>
+
+          <article class="route-card" data-keywords="about leadership abhijeet singh kushwaha desks mail routing">
+            <span class="pill">Governance</span>
+            <h3>About &amp; Leadership</h3>
+            <p>Under Abhijeet Singh Kushwaha (Owner, Founder &amp; Managing Director) with mail desk routing.</p>
+            <a href="about.html">Open About →</a>
+          </article>
+
+          <article class="route-card" data-keywords="contact inquiry whatsapp brief sales hello hr admin">
+            <span class="pill">Dispatch</span>
+            <h3>Contact &amp; Desk Dispatch</h3>
+            <p>Presets, budget/timeline brief, WhatsApp handoff, and direct desk routing.</p>
+            <a href="contact.html">Open Contact →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Webnocks Global Technologies</h4>
-          <p>Build · Grow · Innovate</p>
-          <p>कार्यप्रणाली: हाइब्रिड (Hybrid)</p>
-        </div>
-        <div>
-          <h4>संपर्क (Connect)</h4>
-          <ul>
-            <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
-            <li><a href="mailto:sales@webnocks.work">sales@webnocks.work</a></li>
-            <li><a href="mailto:support@webnocks.work">support@webnocks.work</a></li>
-            <li><a href="mailto:hr@webnocks.work">hr@webnocks.work</a></li>
-            <li>WhatsApp: +91 92364 98440</li>
-            <li>फ़ोन: +91 70682 52052</li>
-          </ul>
-        </div>
-        <div>
-          <h4>सोशल मीडिया (Social)</h4>
-          <ul>
-            <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="services.html">सेवाएं (Services)</a></li>
-            <li><a href="contact.html">संपर्क करें (Contact)</a></li>
-          </ul>
-        </div>
+    <div class="container footer-cta-bar">
+      <div>
+        <span class="footer-kicker">Webnocks Global Technologies</span>
+        <h3>Need help locating a deliverable or sample pack?</h3>
       </div>
-      <div class="footer-bottom">
-        © 2026 Webnocks Global Technologies. सर्वाधिकार सुरक्षित।
+      <div class="footer-cta-actions">
+        <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">Book Free Consultation</a>
+        <a href="about.html#mail-routing" class="btn btn-secondary">Direct Mail Desk</a>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div>
+        <h4>Webnocks Global Technologies</h4>
+        <p class="footer-tagline">Build · Grow · Innovate</p>
+        <p class="footer-copy">Hybrid studio uniting development, SEO &amp; GEO, automation, data governance, and verified lead QA.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Desks</h4>
+        <ul>
+          <li><a href="about.html#mail-routing">hello@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">sales@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">hr@webnocks.work</a></li>
+          <li><a href="about.html#mail-routing">admin@webnocks.work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@webnocks.work">hello@webnocks.work</a></li>
+          <li>
+            <strong>+91 92364 98440</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="https://wa.me/919236498440" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="wn-chip-link" href="tel:+919236498440">Call</a>
+              <a class="wn-chip-link" href="sms:+919236498440">SMS</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 92364 98440">Copy</button>
+            </div>
+          </li>
+          <li>
+            <strong>+91 70682 52052</strong>
+            <div class="wn-phone-actions">
+              <a class="wn-chip-link" href="tel:+917068252052">Call</a>
+              <a class="wn-chip-link" href="sms:+917068252052">SMS</a>
+              <a class="wn-chip-link" href="https://wa.me/917068252052" target="_blank" rel="noopener">WhatsApp</a>
+              <button type="button" class="wn-chip-btn" data-copy-phone="+91 70682 52052">Copy</button>
+            </div>
+          </li>
+          <li><a href="https://www.instagram.com/webnocks.work/" target="_blank" rel="noopener">Instagram · @webnocks.work</a></li>
+          <li><a href="https://www.linkedin.com/in/webnocks-work-a547a1453/" target="_blank" rel="noopener">LinkedIn · Webnocks Work</a></li>
+        </ul>
+        <p class="wn-device-note" id="phone-copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom-bar">
+      <span>© 2026 Webnocks Global Technologies. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="contact.html">Contact</a>
+        <span>·</span>
+        <a href="about.html">Leadership</a>
+        <span>·</span>
+        <a href="services.html">Services</a>
       </div>
     </div>
   </footer>
 
-  <!-- नॉकी चैटबॉट विजेट (Nocky Chatbot Widget) -->
-  <button type="button" class="chatbot-toggle" id="chatbot-toggle">Nocky से बात करें</button>
+  <button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">Chat with Nocky</button>
   <div class="chatbot-panel" id="chatbot-panel" aria-live="polite">
     <div class="chatbot-messages" id="chatbot-messages">
-      <div>नमस्ते! मैं नॉकी (Nocky) हूँ। वेबसाइट, एसईओ या एआई ऑटोमेशन के बारे में पूछें।</div>
+      <div class="chatbot-msg">Hi! I am Nocky. I can help route you to Services, Pricing, or Contact.</div>
     </div>
     <form class="chatbot-form" id="chatbot-form">
-      <input type="text" id="chatbot-input" placeholder="अपना सवाल लिखें..." required />
-      <button type="submit" class="btn btn-primary">भेजें</button>
+      <input type="text" id="chatbot-input" placeholder="Type your question..." required />
+      <button type="submit" class="btn btn-primary">Send</button>
     </form>
   </div>
 
-  <script src="js/three-d.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/chatbot.js"></script>
-  <script src="js/forms.js"></script>
+  <script>
+    const brokenEl = document.getElementById("broken-path-display");
+    const currentPath = window.location.pathname + window.location.search;
+    if (brokenEl) brokenEl.textContent = currentPath || "/404";
+
+    let seconds = 10;
+    let paused = false;
+    const statusEl = document.getElementById("redirect-status");
+    const pauseBtn = document.getElementById("pause-redirect-btn");
+
+    const timer = setInterval(() => {
+      if (paused) return;
+      seconds -= 1;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.href = "index.html";
+      } else if (statusEl) {
+        statusEl.textContent = `Auto-redirect to Home in ${seconds}s.`;
+      }
+    }, 1000);
+
+    pauseBtn?.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Resume Redirect" : "Pause Redirect";
+      if (statusEl) statusEl.textContent = paused ? "Auto-redirect paused." : `Auto-redirect to Home in ${seconds}s.`;
+    });
+
+    document.getElementById("copy-report-btn")?.addEventListener("click", async () => {
+      const report = `404 Report | URL: ${window.location.href} | Referrer: ${document.referrer || "direct"}`;
+      try {
+        await navigator.clipboard.writeText(report);
+        if (statusEl) statusEl.textContent = "Copied broken link report.";
+      } catch {
+        if (statusEl) statusEl.textContent = report;
+      }
+    });
+
+    const finder = document.getElementById("page-finder");
+    const cards = document.querySelectorAll(".route-card");
+    finder?.addEventListener("input", () => {
+      const q = finder.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const hay = `${card.textContent || ""} ${card.dataset.keywords || ""}`.toLowerCase();
+        card.classList.toggle("is-hidden", Boolean(q) && !hay.includes(q));
+      });
+    });
+
+    const phoneStatus = document.getElementById("phone-copy-status");
+    document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.copyPhone || "";
+        try {
+          await navigator.clipboard.writeText(num);
+          if (phoneStatus) phoneStatus.textContent = `Copied ${num}.`;
+        } catch {
+          if (phoneStatus) phoneStatus.textContent = `Copy ${num} manually.`;
+        }
+      });
+    });
+
+    const toggle = document.getElementById("chatbot-toggle");
+    const panel = document.getElementById("chatbot-panel");
+    const form = document.getElementById("chatbot-form");
+    const input = document.getElementById("chatbot-input");
+    const messages = document.getElementById("chatbot-messages");
+    function addMsg(who, text) {
+      if (!messages) return;
+      const div = document.createElement("div");
+      div.className = "chatbot-msg";
+      const b = document.createElement("strong");
+      b.textContent = `${who}: `;
+      div.append(b, document.createTextNode(text));
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+    if (toggle && panel && form && input && messages) {
+      toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(panel.classList.toggle("open"))));
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        addMsg("You", q);
+        addMsg("Nocky", "Try Services, Pricing, or WhatsApp +91 92364 98440.");
+        input.value = "";
+      });
+    }
+  </script>
 </body>
 </html>
