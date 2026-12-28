@@ -1,0 +1,218 @@
+/* Portfolio Page Only — Single-Row Header, Filterable Matrix & Bento Showcase */
+.wn-portfolio .site-header {
+  border-bottom: 1px solid rgba(14, 107, 99, 0.16);
+  box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
+}
+
+.wn-portfolio .site-header .nav-wrap {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.wn-portfolio .site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.wn-portfolio .site-header .brand img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.wn-portfolio .site-header nav {
+  justify-self: center;
+}
+
+.wn-portfolio .site-header .nav-links {
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.wn-portfolio .site-header .nav-links a {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.wn-portfolio .site-header .btn-primary {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wn-portfolio .hero {
+  padding: 56px 0 60px;
+  background:
+    radial-gradient(circle at 86% 24%, rgba(235, 196, 98, 0.18), transparent 40%),
+    linear-gradient(135deg, #05221f 0%, #0b4f49 58%, #072d29 100%);
+}
+
+.wn-portfolio .hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.wn-portfolio .hero .btn-secondary,
+.wn-portfolio .hero a:not(.btn) {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* Bento Telemetry Frame (No Orbit Ring) */
+.wn-portfolio .pf-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: rgba(5, 28, 25, 0.72);
+  border: 1px solid rgba(140, 231, 220, 0.28);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+}
+
+.wn-portfolio .pf-tile {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(140, 231, 220, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.wn-portfolio .pf-tile--wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(23, 179, 165, 0.26), rgba(7, 38, 35, 0.85));
+}
+
+.wn-portfolio .pf-tile strong {
+  display: block;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.wn-portfolio .pf-tile span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #c9fbf4;
+}
+
+/* Filter Controls */
+.wn-portfolio .pf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.wn-portfolio .pf-filter-btn {
+  border: 1px solid rgba(14, 107, 99, 0.26);
+  background: #ffffff;
+  color: var(--teal-deep);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wn-portfolio .pf-filter-btn.is-active,
+.wn-portfolio .pf-filter-btn:hover {
+  background: linear-gradient(135deg, #072623 0%, #0e6b63 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Portfolio Matrix Cards */
+.wn-portfolio .pf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wn-portfolio .pf-card {
+  background: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--elev-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 4px solid var(--teal-core);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wn-portfolio .pf-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(7, 38, 35, 0.12);
+}
+
+.wn-portfolio .pf-card.is-hidden {
+  display: none;
+}
+
+.wn-portfolio .pf-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.wn-portfolio .pf-card p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+
+.wn-portfolio .pf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.wn-portfolio .pf-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  background: #eaf7f4;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+@media (max-width: 1024px) {
+  .wn-portfolio .site-header .nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .wn-portfolio .site-header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .wn-portfolio .site-header .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .wn-portfolio .hero-grid,
+  .wn-portfolio .pf-grid {
+    grid-template-columns: 1fr;
+  }
+}
