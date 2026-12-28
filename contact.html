@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact | Webnocks Global Technologies</title>
-  <meta name="description" content="Share your project, SEO & GEO audit, AI chatbot, Google Apps Script, sheet dashboard, or verified lead requirement with Webnocks Global Technologies." />
+  <meta name="description" content="Route your project, AI chatbot, Google Apps Script, sheet dashboard, SEO & GEO audit, media edit, or verified lead request directly to Webnocks Global Technologies." />
   <link rel="canonical" href="https://webnocks.online/contact.html" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="css/style.css?v=202612290100" />
-  <link rel="stylesheet" href="css/contact.css?v=202612290145" />
+  <link rel="stylesheet" href="css/contact.css?v=202612290230" />
 </head>
 <body class="wn-contact">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -37,26 +37,51 @@
 
   <main id="main-content">
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Build · Grow · Innovate</span>
-        <h1>Contact Us</h1>
-        <p>
-          Share your project scope, SEO &amp; GEO audit, AI automation, sheet dashboard, or verified lead request under
-          <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director).
-        </p>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Build · Grow · Innovate · Direct Dispatch</span>
+          <h1>Contact &amp; Desk Dispatch</h1>
+          <p>
+            Select a desk or scope preset to route your AI chatbot, automation tool, Google Apps Script, sheet dashboard,
+            SEO &amp; GEO audit, media edit, or verified lead pack under
+            <strong>Abhijeet Singh Kushwaha</strong> (Owner, Founder &amp; Managing Director).
+          </p>
+        </div>
+
+        <div class="radar-console" aria-label="Interactive desk signal radar">
+          <div class="radar-top">
+            <span class="radar-badge"><span class="radar-pulse" aria-hidden="true"></span>LIVE DESK ROUTER</span>
+            <span class="pill">IST Dispatch</span>
+          </div>
+          <div class="radar-tabs" role="tablist">
+            <button type="button" class="radar-tab is-active" data-desk="hello@webnocks.work" data-title="General &amp; Project Intake" data-desc="Web builds, AIO chatbots, Apps Script, sheet dashboards &amp; creative scopes." data-sla="SLA: 1 business day" data-mode="Mode: Scope Triage">hello@webnocks.work</button>
+            <button type="button" class="radar-tab" data-desk="sales@webnocks.work" data-title="Proposals, Audits &amp; Verified Leads" data-desc="SEO &amp; GEO audits, ICP-filtered lead packs, pricing &amp; retainer quotes." data-sla="SLA: Priority Quote" data-mode="Mode: Revenue &amp; QA">sales@webnocks.work</button>
+            <button type="button" class="radar-tab" data-desk="hr@webnocks.work" data-title="Careers &amp; Partner Fulfillment" data-desc="Specialist onboarding, white-label pods &amp; managed outsourcing briefs." data-sla="SLA: Partner Review" data-mode="Mode: NDA &amp; Pods">hr@webnocks.work</button>
+            <button type="button" class="radar-tab" data-desk="admin@webnocks.work" data-title="Leadership &amp; Governance" data-desc="Escalations, compliance sign-offs, contracts &amp; executive approvals." data-sla="SLA: Direct Escalation" data-mode="Mode: MD Desk">admin@webnocks.work</button>
+          </div>
+          <div class="radar-readout" id="radar-readout">
+            <strong id="radar-title">General &amp; Project Intake</strong>
+            <p id="radar-desc">Web builds, AIO chatbots, Apps Script, sheet dashboards &amp; creative scopes.</p>
+            <div class="radar-meters">
+              <span id="radar-sla">SLA: 1 business day</span>
+              <span id="radar-mode">Mode: Scope Triage</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="project-form">
       <div class="container contact-layout">
         <div class="inquiry-card">
-          <h2>Inquiry Form</h2>
+          <h2>Interactive Scope Configurator</h2>
 
           <div class="preset-bar" role="group" aria-label="Quick scope presets">
             <button type="button" class="preset-btn" data-preset="aio">AIO Chatbot</button>
             <button type="button" class="preset-btn" data-preset="sheets">Apps Script &amp; Sheet</button>
             <button type="button" class="preset-btn" data-preset="leads">Verified Lead Pack</button>
             <button type="button" class="preset-btn" data-preset="geo">SEO &amp; GEO Audit</button>
+            <button type="button" class="preset-btn" data-preset="media">Video, Podcast &amp; Graphics</button>
             <button type="button" class="preset-btn" data-preset="partner">Partner Fulfillment</button>
           </div>
 
@@ -261,6 +286,13 @@
       });
     });
 
+    let selectedDesk = "hello@webnocks.work";
+    const radarTabs = document.querySelectorAll(".radar-tab");
+    const radarTitle = document.getElementById("radar-title");
+    const radarDesc = document.getElementById("radar-desc");
+    const radarSla = document.getElementById("radar-sla");
+    const radarMode = document.getElementById("radar-mode");
+
     const inquiryForm = document.getElementById("contact-inquiry-form");
     const contactStatus = document.getElementById("contact-status");
     const summaryBox = document.getElementById("brief-summary");
@@ -270,20 +302,46 @@
     const briefInput = document.getElementById("brief");
 
     const presets = {
-      aio: { track: "AIO Chatbots & AI Automation", brief: "Need a lead-capture AI chatbot with CRM webhook and auto-routing." },
-      sheets: { track: "Google Apps Script & Sheet Dashboards", brief: "Need Google Apps Script triggers, deduplication, and a live KPI sheet dashboard." },
-      leads: { track: "Verified Lead Sales", brief: "Need ICP-filtered, QA-verified B2B/B2C leads ready for CRM import." },
-      geo: { track: "SEO & GEO", brief: "Need technical SEO audit, JSON-LD schema, and AI answer readiness." },
-      partner: { track: "Managed Partner Fulfillment", brief: "Need white-label execution under NDA with final QA sign-off." }
+      aio: { track: "AIO Chatbots & AI Automation", desk: "hello@webnocks.work", brief: "Need a lead-capture AI chatbot with CRM webhook and auto-routing." },
+      sheets: { track: "Google Apps Script & Sheet Dashboards", desk: "hello@webnocks.work", brief: "Need Google Apps Script triggers, deduplication, and a live KPI sheet dashboard." },
+      leads: { track: "Verified Lead Sales", desk: "sales@webnocks.work", brief: "Need ICP-filtered, QA-verified B2B/B2C leads ready for CRM import." },
+      geo: { track: "SEO & GEO", desk: "sales@webnocks.work", brief: "Need technical SEO audit, JSON-LD schema, and AI answer readiness." },
+      media: { track: "Video, Podcast & Graphics", desk: "hello@webnocks.work", brief: "Need short/long-form video edits, podcast mastering, and brand creatives." },
+      partner: { track: "Managed Partner Fulfillment", desk: "hr@webnocks.work", brief: "Need white-label execution under NDA with final QA sign-off." }
     };
+
+    function activateDeskTab(deskEmail) {
+      selectedDesk = deskEmail;
+      radarTabs.forEach((tab) => {
+        const match = tab.dataset.desk === deskEmail;
+        tab.classList.toggle("is-active", match);
+        if (match) {
+          if (radarTitle) radarTitle.textContent = tab.dataset.title || "";
+          if (radarDesc) radarDesc.textContent = tab.dataset.desc || "";
+          if (radarSla) radarSla.textContent = tab.dataset.sla || "";
+          if (radarMode) radarMode.textContent = tab.dataset.mode || "";
+        }
+      });
+    }
+
+    radarTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activateDeskTab(tab.dataset.desk || "hello@webnocks.work");
+        syncSummary();
+      });
+    });
 
     function getTargetDesk() {
       const track = trackSelect?.value || "";
       const sample = document.getElementById("sample-req")?.checked;
-      return track.includes("Lead") || track.includes("SEO") || sample ? "sales@webnocks.work" : "hello@webnocks.work";
+      const partner = document.getElementById("whitelabel-req")?.checked;
+      if (partner) return "hr@webnocks.work";
+      if (track.includes("Lead") || track.includes("SEO") || sample) return "sales@webnocks.work";
+      return selectedDesk || "hello@webnocks.work";
     }
 
     function buildSummaryText() {
+      const desk = getTargetDesk();
       const name = document.getElementById("full-name")?.value.trim() || "-";
       const email = document.getElementById("email")?.value.trim() || "-";
       const phone = document.getElementById("phone")?.value.trim() || "-";
@@ -295,7 +353,7 @@
       ].filter(Boolean).join(", ") || "Standard";
 
       return [
-        `Desk: ${getTargetDesk()}`,
+        `Desk: ${desk}`,
         `Name: ${name} | Email: ${email} | Phone: ${phone}`,
         `Track: ${trackSelect?.value || "-"} | Budget: ${budgetSelect?.value || "-"} | Timeline: ${timelineSelect?.value || "-"}`,
         `Flags: ${flags} | Ref: ${refUrl}`,
@@ -315,6 +373,7 @@
         document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
         if (trackSelect) trackSelect.value = item.track;
         if (briefInput && !briefInput.value.trim()) briefInput.value = item.brief;
+        activateDeskTab(item.desk);
         syncSummary();
       });
     });
@@ -372,7 +431,7 @@
         const q = input.value.trim();
         if (!q) return;
         addMsg("You", q);
-        addMsg("Nocky", "Use sales@webnocks.work for audits/leads or hello@webnocks.work for project intake.");
+        addMsg("Nocky", "Use sales@webnocks.work for audits/leads, hr@webnocks.work for partners, or hello@webnocks.work for project intake.");
         input.value = "";
       });
     }
