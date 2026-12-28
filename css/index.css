@@ -1,4 +1,4 @@
-/* Home Page Only — Single-Row Header & 3D Orbital Automation Hero */
+/* Home Page Only — Single-Row Header, Locked 3D Center & Orbital Hero */
 .wn-index .site-header {
   border-bottom: 1px solid rgba(14, 107, 99, 0.16);
   box-shadow: 0 6px 22px rgba(7, 38, 35, 0.06);
@@ -126,28 +126,32 @@
   color: #d8f5f1;
 }
 
-/* 3D Orbital Automation Art */
-.wn-3d-stage {
+/* 3D Orbital Automation Art — Centered Lock */
+.wn-index .wn-3d-stage {
   position: relative;
+  display: block;
   min-height: 360px;
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 50% 45%, rgba(140, 231, 220, 0.22), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(140, 231, 220, 0.22), transparent 62%),
     rgba(7, 38, 35, 0.45);
   border: 1px solid rgba(140, 231, 220, 0.28);
   box-shadow: var(--elev-hero);
-  display: grid;
-  place-items: center;
   overflow: hidden;
   perspective: 900px;
 }
 
-.wn-3d-assembly {
-  position: relative;
+.wn-index .wn-3d-assembly {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 260px;
   height: 260px;
+  margin-left: -130px;
+  margin-top: -130px;
   transform-style: preserve-3d;
   animation: wnOrbitTilt 14s linear infinite;
+  z-index: 1;
 }
 
 .wn-ring {
@@ -168,12 +172,15 @@
   transform: rotateY(68deg) rotateX(22deg);
 }
 
-.wn-3d-core-static,
+.wn-index .wn-3d-core-static,
 .wn-index .wn-3d-stage .wn-core-cube {
-  position: relative;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
   z-index: 3;
   width: 124px;
   height: 124px;
+  margin: 0 !important;
   border-radius: 28px;
   background: linear-gradient(145deg, #179b8f 0%, #072623 100%);
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -184,23 +191,21 @@
   justify-content: center;
   text-align: center;
   padding: 12px;
-  transform: none !important;
+  transform: translate(-50%, -50%) !important;
   animation: none !important;
 }
 
-.wn-3d-core-static strong,
+.wn-index .wn-3d-core-static strong,
 .wn-index .wn-3d-stage .wn-core-cube strong {
   font-size: 0.92rem;
   letter-spacing: 0.06em;
   color: #ffffff;
-  transform: none !important;
 }
 
-.wn-3d-core-static span,
+.wn-index .wn-3d-core-static span,
 .wn-index .wn-3d-stage .wn-core-cube span {
   font-size: 0.72rem;
   color: var(--accent-mint);
-  transform: none !important;
 }
 
 .wn-node-chip {
@@ -216,10 +221,29 @@
   white-space: nowrap;
 }
 
-.wn-node-chip--top { top: 22px; left: 50%; transform: translateX(-50%); }
-.wn-node-chip--right { right: 18px; top: 52%; transform: translateY(-50%); }
-.wn-node-chip--bottom { bottom: 22px; left: 50%; transform: translateX(-50%); }
-.wn-node-chip--left { left: 18px; top: 52%; transform: translateY(-50%); }
+.wn-index .wn-node-chip--top {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wn-index .wn-node-chip--right {
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wn-index .wn-node-chip--bottom {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wn-index .wn-node-chip--left {
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 @keyframes wnOrbitTilt {
   0% { transform: rotateZ(0deg); }
@@ -227,7 +251,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wn-3d-assembly { animation: none; }
+  .wn-index .wn-3d-assembly { animation: none; }
 }
 
 .wn-index .home-grid {
