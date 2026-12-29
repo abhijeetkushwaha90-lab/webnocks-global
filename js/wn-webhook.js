@@ -1,36 +1,76 @@
 window.WN_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyFLEgyP9ajomaRE7T5DBgEbk6Ru5qhIlUlA-4OTilEQaiTI-wYBBzPMj-Ma8SNOe-L/exec";
 
-window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
-  const targetUrl = endpointUrl || window.WN_WEBHOOK_URL;
-  if (!targetUrl) return false;
-
-  const body = JSON.stringify({
-    eventType: payload.eventType || "brief",
-    desk: payload.desk || "hello@webnocks.work",
-    pageUrl: window.location.href,
-    referrer: document.referrer || "direct",
-    summary: payload.summary || ""
-  });
-
-  try {
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
-      if (navigator.sendBeacon(targetUrl, blob)) return true;
-    }
-    await fetch(targetUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body
-    });
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 (() => {
-  // 1. URL के आखिर में stray bracket/punctuation हो तो तुरंत साफ करें
+  const COOLDOWN_MS = 15000;
+  const STORAGE_KEY = "wn_last_submit_ts";
+
+  function canSubmit() {
+    try {
+      const last = Number(localStorage.getItem(STORAGE_KEY) || "0");
+      return Date.now() - last > COOLDOWN_MS;
+    } catch {
+      return true;
+    }
+  }
+
+  function markSubmitted() {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function isSpamPayload(payload = {}) {
+    const honeypot = String(payload.company_website || payload.website || "").trim();
+    if (honeypot.length > 0) return true;
+    const text = String(payload.summary || payload.message || "").toLowerCase();
+    return (
+      text.includes("http://") ||
+      text.includes("https://") ||
+      text.includes("viagra") ||
+      text.includes("crypto casino")
+    );
+  }
+
+  window.wnSpamGuard = { canSubmit, markSubmitted, isSpamPayload };
+
+  window.wnLogEvent = async function wnLogEvent(payload = {}, endpointUrl) {
+    const targetUrl = endpointUrl || window.WN_WEBHOOK_URL;
+    if (!targetUrl) return false;
+    if (isSpamPayload(payload)) return false;
+
+    const body = JSON.stringify({
+      eventType: payload.eventType || "brief",
+      desk: payload.desk || "hello@webnocks.work",
+      pageUrl: window.location.href,
+      referrer: document.referrer || "direct",
+      summary: payload.summary || "",
+      timestamp: new Date().toISOString()
+    });
+
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(targetUrl, blob)) {
+          markSubmitted();
+          return true;
+        }
+      }
+      await fetch(targetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body
+      });
+      markSubmitted();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  // 1. Stray bracket/punctuation at end of pathname cleanup
   const cleanMatch = window.location.pathname.match(/^(.*\.[a-z0-9]+)[\]\)\}>.,;:'"]+$/i);
   if (cleanMatch && !window.__WN_PATH_CLEANED__) {
     window.__WN_PATH_CLEANED__ = true;
@@ -45,6 +85,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
     updated: "2026-12-29",
     privacyUrl: "privacy.html",
     termsUrl: "terms.html",
+    cookiesUrl: "cookies.html",
     subprocessorsUrl: "subprocessors.html"
   };
 
@@ -91,20 +132,20 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
       style.id = "wn-a11y-css";
       style.textContent = `
         :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-          outline: 2px solid #5eead4;
+          outline: 2px solid #127A12;
           outline-offset: 2px;
         }
         .wn-compliance-bar {
           margin-top: 16px;
           padding: 16px 20px;
-          border-top: 1px solid rgba(255, 255, 255, 0.18);
-          background: #0b2b26;
-          color: #f1f5f9;
+          border-top: 2px solid #127A12;
+          background: #032E84;
+          color: #f8fafc;
           font-size: 13px;
           line-height: 1.55;
         }
         .wn-compliance-bar a {
-          color: #5eead4;
+          color: #ffffff;
           margin-right: 14px;
           text-decoration: underline;
           font-weight: 600;
@@ -116,7 +157,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
 
   function injectBriefDisclosure() {
     const targets = document.querySelectorAll(
-      '[data-wn-brief], form, .brief-box, [id*="brief"]'
+      "[data-wn-brief], form, .brief-box, [id*=\"brief\"]"
     );
     targets.forEach((el) => {
       if (el.dataset.wnDisclosureAdded) return;
@@ -125,7 +166,7 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
       note.style.cssText = "font-size:12px;opacity:0.9;margin-top:8px;";
       note.textContent =
         `Briefs may be logged via Google Apps Script/Sheets for scoping (${COMPLIANCE.regions}). ` +
-        `No payment card data should be submitted here.`;
+        "No payment card data should be submitted here.";
       el.appendChild(note);
       el.dataset.wnDisclosureAdded = "1";
     });
@@ -145,10 +186,11 @@ window.wnLogEvent = async function wnLogEvent(payload, endpointUrl) {
         <strong>${COMPLIANCE.brand}</strong> (${COMPLIANCE.regions}) •
         <a href="${basePath}${COMPLIANCE.privacyUrl}">Privacy</a>
         <a href="${basePath}${COMPLIANCE.termsUrl}">Terms &amp; IP</a>
+        <a href="${basePath}${COMPLIANCE.cookiesUrl}">Cookies</a>
         <a href="${basePath}${COMPLIANCE.subprocessorsUrl}">Sub-processors</a>
         <span>Desk: <a href="mailto:${COMPLIANCE.contactEmail}">${COMPLIANCE.contactEmail}</a></span>
       </div>
-      <div style="margin-top:6px;opacity:0.9;">
+      <div style="margin-top:6px;opacity:0.92;">
         Briefs may be processed via Google Workspace/Sheets for scoping. Taxes (GST/VAT/Sales Tax), currency (AUD/USD/GBP/CAD), and governing law follow the MSA. Updated: ${COMPLIANCE.updated}.
       </div>
     `;
