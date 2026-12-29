@@ -57,7 +57,6 @@
             <button type="button" class="radar-tab is-active" data-desk="hello@webnocks.work" data-title="General &amp; Project Intake" data-desc="Web builds, AIO chatbots, Apps Script, sheet dashboards &amp; creative scopes." data-sla="SLA: 1 business day" data-mode="Mode: Scope Triage">hello@webnocks.work</button>
             <button type="button" class="radar-tab" data-desk="sales@webnocks.work" data-title="Proposals, Audits &amp; Verified Leads" data-desc="SEO &amp; GEO audits, ICP-filtered lead packs, pricing &amp; retainer quotes." data-sla="SLA: Priority Quote" data-mode="Mode: Revenue &amp; QA">sales@webnocks.work</button>
             <button type="button" class="radar-tab" data-desk="hr@webnocks.work" data-title="Careers &amp; Partner Fulfillment" data-desc="Specialist onboarding, white-label pods &amp; managed outsourcing briefs." data-sla="SLA: Partner Review" data-mode="Mode: NDA &amp; Pods">hr@webnocks.work</button>
-            <button type="button" class="radar-tab" data-desk="admin@webnocks.work" data-title="Leadership &amp; Governance" data-desc="Escalations, compliance sign-offs, contracts &amp; executive approvals." data-sla="SLA: Direct Escalation" data-mode="Mode: MD Desk">admin@webnocks.work</button>
           </div>
           <div class="radar-readout" id="radar-readout">
             <strong id="radar-title">General &amp; Project Intake</strong>
@@ -86,6 +85,12 @@
           </div>
 
           <form id="contact-inquiry-form" class="form-grid">
+            <!-- Honeypot field (Honeypot Field for spam protection) -->
+            <div class="field" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+              <label for="company-website">Website</label>
+              <input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
             <div class="field">
               <label for="full-name">Full Name *</label>
               <input id="full-name" name="name" type="text" required placeholder="Your name" />
@@ -154,7 +159,7 @@
             </div>
             <div class="field field--full">
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Prepare Desk Email</button>
+                <button type="submit" class="btn btn-primary">Save Lead &amp; Open Email</button>
                 <button type="button" class="btn btn-secondary" id="wa-brief-btn">Send via WhatsApp</button>
                 <button type="button" class="btn btn-ghost" id="copy-brief-btn">Copy Summary</button>
               </div>
@@ -170,7 +175,6 @@
             <li><strong>hello@webnocks.work</strong><br />General &amp; Project Intake</li>
             <li><strong>sales@webnocks.work</strong><br />Proposals, Audits &amp; Lead Packs</li>
             <li><strong>hr@webnocks.work</strong><br />Careers &amp; Partner Onboarding</li>
-            <li><strong>admin@webnocks.work</strong><br />Leadership &amp; Governance</li>
           </ul>
           <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-secondary">
             Book Free Consultation
@@ -217,7 +221,6 @@
           <li><a href="about.html#mail-routing">hello@webnocks.work</a></li>
           <li><a href="about.html#mail-routing">sales@webnocks.work</a></li>
           <li><a href="about.html#mail-routing">hr@webnocks.work</a></li>
-          <li><a href="about.html#mail-routing">admin@webnocks.work</a></li>
         </ul>
       </div>
       <div>
@@ -252,11 +255,13 @@
     <div class="container footer-bottom-bar">
       <span>© 2026 Webnocks Global Technologies. All rights reserved.</span>
       <div class="footer-legal">
+        <a href="privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="terms.html">Terms</a>
+        <span>·</span>
+        <a href="cookies.html">Cookies</a>
+        <span>·</span>
         <a href="contact.html">Contact</a>
-        <span>·</span>
-        <a href="about.html">Leadership</a>
-        <span>·</span>
-        <a href="services.html">Services</a>
       </div>
     </div>
   </footer>
@@ -272,6 +277,7 @@
     </form>
   </div>
 
+  <script src="js/wn-webhook.js?v=202612290340"></script>
   <script>
     const phoneStatus = document.getElementById("phone-copy-status");
     document.querySelectorAll("[data-copy-phone]").forEach((btn) => {
@@ -397,13 +403,35 @@
       }
     });
 
-    inquiryForm?.addEventListener("submit", (e) => {
+    inquiryForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const honeypot = document.getElementById("company-website")?.value.trim() || "";
+      if (honeypot) {
+        if (contactStatus) contactStatus.textContent = "Submission blocked.";
+        return;
+      }
+
+      if (window.wnSpamGuard && !window.wnSpamGuard.canSubmit()) {
+        if (contactStatus) contactStatus.textContent = "Please wait a few seconds before submitting again.";
+        return;
+      }
+
       const name = document.getElementById("full-name")?.value.trim() || "";
+      const email = document.getElementById("email")?.value.trim() || "";
       const targetDesk = getTargetDesk();
+      const summaryText = buildSummaryText();
+
+      if (window.wnLogEvent) {
+        await window.wnLogEvent({
+          eventType: "contact_lead",
+          desk: targetDesk,
+          summary: `${name} <${email}> | ${summaryText}`
+        });
+      }
+
       const subject = encodeURIComponent(`[${trackSelect?.value || "Inquiry"}] Brief from ${name}`);
-      const body = encodeURIComponent(buildSummaryText());
-      if (contactStatus) contactStatus.textContent = `Opening mail draft to ${targetDesk}...`;
+      const body = encodeURIComponent(summaryText);
+      if (contactStatus) contactStatus.textContent = `Lead logged & opening mail draft to ${targetDesk}...`;
       window.location.href = `mailto:${targetDesk}?subject=${subject}&body=${body}`;
     });
 
