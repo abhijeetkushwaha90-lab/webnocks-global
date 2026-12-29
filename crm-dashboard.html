@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Dashboard | Webnocks Global Technologies</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" href="css/style.css?v=202612290100" />
+  <style>
+    .crm-wrap {
+      max-width: 980px;
+      margin: 44px auto;
+      padding: 0 20px;
+    }
+    .crm-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .crm-top h1 {
+      margin: 0;
+      color: #032E84;
+      font-size: 1.7rem;
+    }
+    .crm-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 22px;
+      background: #ffffff;
+      margin-bottom: 20px;
+    }
+    .crm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .crm-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .crm-field input,
+    .crm-field select,
+    .crm-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .crm-status {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #127A12;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Webnocks Global Technologies Logo" width="40" height="40" />
+        <span>Webnocks Global Technologies</span>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span id="crm-user-badge" style="font-size:0.9rem;color:#032E84;font-weight:600;"></span>
+        <button type="button" class="btn btn-secondary" id="crm-logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="crm-wrap">
+    <div class="crm-top">
+      <div>
+        <h1>CRM Desk Console</h1>
+        <p style="margin:4px 0 0;color:#475569;">Build · Grow · Innovate · Internal lead triage &amp; desk dispatch</p>
+      </div>
+      <a href="https://calendar.app.google/nmxrQkkSDn48uKY47" target="_blank" rel="noopener" class="btn btn-primary">
+        Open Booking Calendar
+      </a>
+    </div>
+
+    <section class="crm-card" aria-label="Quick Lead Log">
+      <h2 style="margin:0 0 8px;color:#032E84;font-size:1.2rem;">Log Manual Lead / Follow-Up</h2>
+      <form id="crm-lead-form">
+        <div class="crm-grid">
+          <div class="crm-field">
+            <label for="lead-desk">Target Desk</label>
+            <select id="lead-desk">
+              <option value="hello@webnocks.work">hello@webnocks.work</option>
+              <option value="sales@webnocks.work">sales@webnocks.work</option>
+              <option value="hr@webnocks.work">hr@webnocks.work</option>
+            </select>
+          </div>
+          <div class="crm-field">
+            <label for="lead-stage">Stage</label>
+            <select id="lead-stage">
+              <option value="New">New</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="Won">Won</option>
+            </select>
+          </div>
+          <div class="crm-field">
+            <label for="lead-contact">Client Name / Email</label>
+            <input id="lead-contact" type="text" required placeholder="Client or company@domain.com" />
+          </div>
+        </div>
+        <div class="crm-field" style="margin-top:14px;">
+          <label for="lead-notes">Notes &amp; Next Action</label>
+          <textarea id="lead-notes" rows="3" required placeholder="Scope summary, budget, follow-up date..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:12px;">Push to Sheet Webhook</button>
+        <p class="crm-status" id="crm-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="crm-card" aria-label="Workspace Notes">
+      <h2 style="margin:0 0 8px;color:#032E84;font-size:1.2rem;">Security &amp; Production Reminder</h2>
+      <p style="margin:0;color:#475569;line-height:1.6;">
+        यह **सेशन जाँच (Session Check)** केवल ब्राउज़र के **सत्र भंडारण (Session Storage)** पर आधारित है। लाइव **लीड्स (Leads)** और **ग्राहक डेटा (Client Data)** के लिए सर्वर-साइड **प्रमाणीकरण (Authentication)** या **गूगल वर्कस्पेस एसएसओ (Google Workspace SSO)** जोड़ें।
+      </p>
+    </section>
+  </main>
+
+  <script src="js/wn-webhook.js?v=202612290340"></script>
+  <script>
+    const badge = document.getElementById("crm-user-badge");
+    const logoutBtn = document.getElementById("crm-logout-btn");
+    const form = document.getElementById("crm-lead-form");
+    const statusEl = document.getElementById("crm-status");
+
+    let session = null;
+    try {
+      session = JSON.parse(sessionStorage.getItem("wn_crm_session") || "null");
+    } catch {
+      session = null;
+    }
+
+    if (!session || !session.email || !String(session.email).endsWith("@webnocks.work")) {
+      window.location.replace("crm-login.html");
+    } else if (badge) {
+      badge.textContent = session.email;
+    }
+
+    logoutBtn?.addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem("wn_crm_session");
+      } catch {
+        // Ignore storage errors
+      }
+      window.location.href = "crm-login.html";
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const desk = document.getElementById("lead-desk")?.value || "hello@webnocks.work";
+      const stage = document.getElementById("lead-stage")?.value || "New";
+      const contact = (document.getElementById("lead-contact")?.value || "").trim();
+      const notes = (document.getElementById("lead-notes")?.value || "").trim();
+
+      const summary = `[CRM ${stage}] ${contact} | ${notes}`;
+      if (window.wnLogEvent) {
+        const ok = await window.wnLogEvent({
+          eventType: "crm_manual_lead",
+          desk,
+          summary
+        });
+        if (statusEl) {
+          statusEl.textContent = ok
+            ? "Logged to Apps Script webhook."
+            : "Webhook call failed or blocked; check configuration.";
+        }
+      } else if (statusEl) {
+        statusEl.textContent = "Webhook script not loaded.";
+      }
+    });
+  </script>
+</body>
+</html>
