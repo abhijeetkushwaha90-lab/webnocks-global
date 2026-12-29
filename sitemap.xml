@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webnocks.work/</loc></url>
-  <url><loc>https://webnocks.work/about.html</loc></url>
-  <url><loc>https://webnocks.work/services.html</loc></url>
-  <url><loc>https://webnocks.work/industries.html</loc></url>
-  <url><loc>https://webnocks.work/portfolio.html</loc></url>
-  <url><loc>https://webnocks.work/pricing.html</loc></url>
-  <url><loc>https://webnocks.work/contact.html</loc></url>
-  <url><loc>https://webnocks.work/faq.html</loc></url>
-  <url><loc>https://webnocks.work/blog.html</loc></url>
-  <url><loc>https://webnocks.work/web-development.html</loc></url>
-  <url><loc>https://webnocks.work/ecommerce.html</loc></url>
-  <url><loc>https://webnocks.work/seo-services.html</loc></url>
-  <url><loc>https://webnocks.work/ai-automation.html</loc></url>
-  <url><loc>https://webnocks.work/digital-growth.html</loc></url>
-  <url><loc>https://webnocks.work/it-consulting.html</loc></url>
+  <url><loc>https://webnocks.work/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/services.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/industries.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/portfolio.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/pricing.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/contact.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/faq.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/blog.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/web-development.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/ecommerce.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/seo-services.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/ai-automation.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/digital-growth.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/it-consulting.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/privacy.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/terms.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/cookies.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://webnocks.work/subprocessors.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
