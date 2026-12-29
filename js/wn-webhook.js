@@ -1,4 +1,4 @@
-window.WN_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyFLEgyP9ajomaRE7T5DBgEbk6Ru5qhIlUlA-4OTilEQaiTI-wYBBzPMj-Ma8SNOe-L/exec";
+window.WN_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzuliSlTURo4dHpeivqDKBhe8ANlseLkLqs-FpaB7zGqSbgJltregaDlQw1_SCQIOGd/exec";
 
 (() => {
   const COOLDOWN_MS = 15000;
